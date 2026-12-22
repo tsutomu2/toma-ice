@@ -640,7 +640,7 @@ textarea.field{min-height:180px;line-height:1.7;resize:vertical}
 </style>
 </head>
 <body>
-<script>window.API_URL="https://script.google.com/macros/s/AKfycbyFYU7Ipoj5l4bOzNeyQXhLnS_QcKtjGWOd7ryCpyZPfOC_9Lubv0krzc_HIluvXL2C/exec";window.BOOT=(function(){var a=/(^|[?&])page=admin(&|$)/.test(location.search);if(a)document.title='管理ページ｜とーまくんのアイス屋さん';return{mode:a?'admin':'order',url:"https://tsutomu2.github.io/toma-ice/"};})();window.MENU0={"t": 1797947419491, "menu": {"products": [{"id": "1", "name": "ごきげんバニラ", "price": 300, "staff": 250, "stock": 6, "desc": "カップアイス 80ml", "image": "バニラ", "color": "#98CFE6"}, {"id": "2", "name": "にっこりイチゴ", "price": 300, "staff": 250, "stock": 7, "desc": "カップアイス 80ml", "image": "イチゴ", "color": "#CE7492"}, {"id": "3", "name": "ほっこり抹茶", "price": 300, "staff": 250, "stock": 6, "desc": "カップアイス 80ml", "image": "抹茶", "color": "#75893F"}], "open": true, "places": ["本社", "とーまくんのアイス屋さん（津山）"], "takes": ["本社", "とーまくんのアイス屋さん（津山）"], "pays": ["現金", "キャッシュレス"], "lines": ["いらっしゃいませ～！ とーまくんの アイス屋さんだよ～", "ひんやり おいしい カップアイス、あるよ～", "きょうは どの味に する？ まよっちゃうよね～", "ごきげんバニラで、ごきげんに なろうよ～", "にっこりイチゴを 食べたら、にっこり しちゃうよ～", "ほっこり抹茶で、ほっこり ひと休み だよ～", "すぐ食べるなら、本社か とーまくんのアイス屋さん（津山）に とどけるよ～", "お持ち帰りなら、発泡スチロールの 箱も かせるよ～", "ぼくを おすと、つぎの おはなしを するよ～", "初本課長に買ってもらって！"], "boxNote": "お持ち帰り用に、発泡スチロールの保冷ボックスを お貸しします。\n大きさ：たて 約27cm × よこ 約20cm × 高さ 約14cm", "lineUrl": "https://lin.ee/z83feBw", "coupon": {"title": "クリスマスプレゼント", "rate": 10, "yen": 0, "min": 500, "until": "", "num": true}}};</script>
+<script>window.API_URL="https://script.google.com/macros/s/AKfycbyFYU7Ipoj5l4bOzNeyQXhLnS_QcKtjGWOd7ryCpyZPfOC_9Lubv0krzc_HIluvXL2C/exec";window.BOOT=(function(){var a=/(^|[?&])page=admin(&|$)/.test(location.search);if(a)document.title='管理ページ｜とーまくんのアイス屋さん';return{mode:a?'admin':'order',url:"https://tsutomu2.github.io/toma-ice/"};})();window.MENU0={"t": 1797948698292, "menu": {"products": [{"id": "1", "name": "ごきげんバニラ", "price": 300, "staff": 250, "stock": 6, "desc": "カップアイス 80ml", "image": "バニラ", "color": "#98CFE6"}, {"id": "2", "name": "にっこりイチゴ", "price": 300, "staff": 250, "stock": 7, "desc": "カップアイス 80ml", "image": "イチゴ", "color": "#CE7492"}, {"id": "3", "name": "ほっこり抹茶", "price": 300, "staff": 250, "stock": 6, "desc": "カップアイス 80ml", "image": "抹茶", "color": "#75893F"}], "open": true, "places": ["本社", "とーまくんのアイス屋さん（津山）"], "takes": ["本社", "とーまくんのアイス屋さん（津山）"], "pays": ["現金", "キャッシュレス"], "lines": ["いらっしゃいませ～！ とーまくんの アイス屋さんだよ～", "ひんやり おいしい カップアイス、あるよ～", "きょうは どの味に する？ まよっちゃうよね～", "ごきげんバニラで、ごきげんに なろうよ～", "にっこりイチゴを 食べたら、にっこり しちゃうよ～", "ほっこり抹茶で、ほっこり ひと休み だよ～", "すぐ食べるなら、本社か とーまくんのアイス屋さん（津山）に とどけるよ～", "お持ち帰りなら、発泡スチロールの 箱も かせるよ～", "ぼくを おすと、つぎの おはなしを するよ～", "初本課長に買ってもらって！"], "boxNote": "お持ち帰り用に、発泡スチロールの保冷ボックスを お貸しします。\n大きさ：たて 約27cm × よこ 約20cm × 高さ 約14cm", "lineUrl": "https://lin.ee/z83feBw", "coupon": {"title": "クリスマスプレゼント", "rate": 10, "yen": 0, "min": 500, "until": "", "num": true}}};</script>
 <script>
 (function () {
 if (!window.API_URL || !window.fetch || !window.Promise || (window.google && google.script)) return;
@@ -1526,8 +1526,10 @@ function mvPlay(v) {
 var p = v.play();
 if (p && p.catch) p.catch(function (err) { if (err && err.name === 'NotAllowedError' && v === mvEl()) mvFilm(v); mvState(); });
 clearTimeout(MV.dog);
-MV.dog = setTimeout(function () {
-if (v === mvEl() && !MV.begun && !v.paused && v.readyState > 2 && !document.hidden) { v.pause(); mvFilm(v); }
+MV.dog = setTimeout(function look() {
+if (v !== mvEl() || MV.begun || v.paused) return;
+if (v.readyState > 2 && !document.hidden) { v.pause(); mvFilm(v); }
+else MV.dog = setTimeout(look, 5000);
 }, 5000);
 }
 function mvEnd() {
@@ -2294,14 +2296,12 @@ return '<div class="panel-head"><h2>LINEで 注文の確認を 送る</h2></div>
 '<p class="hint small">IDと シークレットは、スプレッドシートの メニュー「アイス屋さん」→「LINEの設定」で 入れます（このページには 出ません）。</p>' +
 '<div class="row"><button type="button" class="btn" data-act="line-check">つながりを 確かめる</button></div>' +
 '<p class="hint" id="line-check" aria-live="polite"></p>' +
-(l.menuUrlWrap
-? '<p class="lbl">Googleの 帯が 出ない 入口ページ</p>' +
-'<p class="hint">' + esc(l.callbackWrap) + '<br>入口ページから 注文してもらうには、① LINE Developers の「コールバックURL」を 下の 2行に してから、② リッチメニューの リンクを「入口ページ用」に かえます（先に ②を すると LINEログインが エラーに なります）。</p>' +
+'<p class="hint">① 下の 2行を LINE Developers の「コールバックURL」に 入れてから、② リッチメニュー「アイス注文」の リンクを かえます（先に ②を すると LINEログインが エラーに なります）。</p>' +
 urlBox('line-cb', 'LINE Developers の「コールバックURL」（この 2行）', l.callbackWrap + (l.callback ? '\n' + l.callback : ''), 3) +
-urlBox('line-url-wrap', 'リッチメニュー「アイス注文」に 入れる リンク（入口ページ用・帯なし）', l.menuUrlWrap, 4) +
+(l.menuUrlWrap
+? urlBox('line-url-wrap', 'リッチメニュー「アイス注文」に 入れる リンク（入口ページ用・帯なし）', l.menuUrlWrap, 4) +
 (l.menuUrl ? urlBox('line-url', 'いままでの リンク（Googleの 帯が 出ます）', l.menuUrl, 4) : '')
-: (l.menuUrl ? urlBox('line-url', 'リッチメニュー「アイス注文」に 入れる リンク', l.menuUrl, 4) : '<p class="hint">LINEログインの IDを 入れると、ここに リッチメニュー用の リンクが 出ます。</p>') +
-(l.callback ? urlBox('line-cb', 'LINE Developers の「コールバックURL」に 入れる URL', l.callback, 2) : '')) +
+: '<p class="lbl">リッチメニュー「アイス注文」に 入れる リンク</p><p class="hint">スプレッドシートの「LINEの設定」で LINEログインの IDを 入れると、ここに 出ます。</p>') +
 oaHtml(S.admin.lineOa || {});
 }
 function oaHtml(oa) {
