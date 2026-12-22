@@ -203,6 +203,7 @@ main.wrap>.movie:first-child{margin-top:0}
 .mv-frame{position:relative;width:100%;margin:0 auto;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#FFE7F1;box-shadow:0 6px 0 var(--line);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .mv-wide .mv-frame{aspect-ratio:16/9}
 .mv-video{display:block;width:100%;height:100%;object-fit:cover;background:#FFE7F1}
+.mv-film{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .mv-play{position:absolute;inset:0;margin:auto;width:66px;height:66px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.94);color:var(--btn);display:grid;place-items:center;box-shadow:0 4px 14px rgba(35,49,140,.28);transition:opacity .25s,scale .25s}
 .mv-play svg{width:30px;height:30px;margin-left:3px;fill:currentColor;stroke-width:4}
 .movie.is-playing .mv-play,.movie.is-auto .mv-play{opacity:0;scale:.6;pointer-events:none}
@@ -639,7 +640,7 @@ textarea.field{min-height:180px;line-height:1.7;resize:vertical}
 </style>
 </head>
 <body>
-<script>window.API_URL="https://script.google.com/macros/s/AKfycbyFYU7Ipoj5l4bOzNeyQXhLnS_QcKtjGWOd7ryCpyZPfOC_9Lubv0krzc_HIluvXL2C/exec";window.BOOT=(function(){var a=/(^|[?&])page=admin(&|$)/.test(location.search);if(a)document.title='管理ページ｜とーまくんのアイス屋さん';return{mode:a?'admin':'order',url:"https://tsutomu2.github.io/toma-ice/"};})();window.MENU0={"t": 1797928927443, "menu": {"products": [{"id": "1", "name": "ごきげんバニラ", "price": 300, "staff": 250, "stock": 6, "desc": "カップアイス 80ml", "image": "バニラ", "color": "#98CFE6"}, {"id": "2", "name": "にっこりイチゴ", "price": 300, "staff": 250, "stock": 8, "desc": "カップアイス 80ml", "image": "イチゴ", "color": "#CE7492"}, {"id": "3", "name": "ほっこり抹茶", "price": 300, "staff": 250, "stock": 7, "desc": "カップアイス 80ml", "image": "抹茶", "color": "#75893F"}], "open": true, "places": ["本社", "とーまくんのアイス屋さん（津山）"], "takes": ["本社", "とーまくんのアイス屋さん（津山）"], "pays": ["現金", "キャッシュレス"], "lines": ["いらっしゃいませ～！ とーまくんの アイス屋さんだよ～", "ひんやり おいしい カップアイス、あるよ～", "きょうは どの味に する？ まよっちゃうよね～", "ごきげんバニラで、ごきげんに なろうよ～", "にっこりイチゴを 食べたら、にっこり しちゃうよ～", "ほっこり抹茶で、ほっこり ひと休み だよ～", "すぐ食べるなら、本社か とーまくんのアイス屋さん（津山）に とどけるよ～", "お持ち帰りなら、発泡スチロールの 箱も かせるよ～", "ぼくを おすと、つぎの おはなしを するよ～", "初本課長に買ってもらって！"], "boxNote": "お持ち帰り用に、発泡スチロールの保冷ボックスを お貸しします。\n大きさ：たて 約27cm × よこ 約20cm × 高さ 約14cm", "lineUrl": "https://lin.ee/z83feBw", "coupon": {"title": "クリスマスプレゼント", "rate": 10, "yen": 0, "min": 500, "until": "", "num": true}}};</script>
+<script>window.API_URL="https://script.google.com/macros/s/AKfycbyFYU7Ipoj5l4bOzNeyQXhLnS_QcKtjGWOd7ryCpyZPfOC_9Lubv0krzc_HIluvXL2C/exec";window.BOOT=(function(){var a=/(^|[?&])page=admin(&|$)/.test(location.search);if(a)document.title='管理ページ｜とーまくんのアイス屋さん';return{mode:a?'admin':'order',url:"https://tsutomu2.github.io/toma-ice/"};})();window.MENU0={"t": 1797947419491, "menu": {"products": [{"id": "1", "name": "ごきげんバニラ", "price": 300, "staff": 250, "stock": 6, "desc": "カップアイス 80ml", "image": "バニラ", "color": "#98CFE6"}, {"id": "2", "name": "にっこりイチゴ", "price": 300, "staff": 250, "stock": 7, "desc": "カップアイス 80ml", "image": "イチゴ", "color": "#CE7492"}, {"id": "3", "name": "ほっこり抹茶", "price": 300, "staff": 250, "stock": 6, "desc": "カップアイス 80ml", "image": "抹茶", "color": "#75893F"}], "open": true, "places": ["本社", "とーまくんのアイス屋さん（津山）"], "takes": ["本社", "とーまくんのアイス屋さん（津山）"], "pays": ["現金", "キャッシュレス"], "lines": ["いらっしゃいませ～！ とーまくんの アイス屋さんだよ～", "ひんやり おいしい カップアイス、あるよ～", "きょうは どの味に する？ まよっちゃうよね～", "ごきげんバニラで、ごきげんに なろうよ～", "にっこりイチゴを 食べたら、にっこり しちゃうよ～", "ほっこり抹茶で、ほっこり ひと休み だよ～", "すぐ食べるなら、本社か とーまくんのアイス屋さん（津山）に とどけるよ～", "お持ち帰りなら、発泡スチロールの 箱も かせるよ～", "ぼくを おすと、つぎの おはなしを するよ～", "初本課長に買ってもらって！"], "boxNote": "お持ち帰り用に、発泡スチロールの保冷ボックスを お貸しします。\n大きさ：たて 約27cm × よこ 約20cm × 高さ 約14cm", "lineUrl": "https://lin.ee/z83feBw", "coupon": {"title": "クリスマスプレゼント", "rate": 10, "yen": 0, "min": 500, "until": "", "num": true}}};</script>
 <script>
 (function () {
 if (!window.API_URL || !window.fetch || !window.Promise || (window.google && google.script)) return;
@@ -1458,12 +1459,12 @@ g._next = t + 6000 + Math.round(Math.random() * 1000);
 });
 }
 
-var MV = { urls: {}, loading: '', failed: false, stop: false, blocked: false, go: true, seen: false, io: null, near: null };
+var MV = { urls: {}, bytes: {}, loading: '', failed: false, stop: false, blocked: false, go: true, seen: false, begun: false, film: null, pic: null, dog: 0, io: null, near: null };
 function mvKind() { return isPC() ? 'pc' : 'sp'; }
 function mvUrl() { return MV.urls[mvKind()] || ''; }
 function movieHtml() {
 var pc = mvKind() === 'pc';
-return '<section class="step movie rv' + (pc ? ' mv-wide' : '') + '" data-rv="movie" id="step-movie" aria-label="とーまくんの ムービー">' +
+return '<section class="step movie is-auto rv' + (pc ? ' mv-wide' : '') + '" data-rv="movie" id="step-movie" aria-label="とーまくんの ムービー">' +
 '<div class="mv-frame">' +
 '<video class="mv-video" muted loop playsinline preload="none" poster="' + (pc ? 'img/movie_pc_poster.webp?v=9939b4f7' : 'img/movie_poster.webp?v=1afe7959') + '" aria-label="とーまくんの アイス屋さんの ムービー"></video>' +
 '<button type="button" class="mv-play" data-act="mv-play" aria-label="ムービーを 再生">' + icon('play') + '</button>' +
@@ -1473,10 +1474,11 @@ function mvEl() { return $('#step-movie .mv-video'); }
 function mvWatch() {
 if (MV.io) { MV.io.disconnect(); MV.io = null; }
 if (MV.near) { MV.near.disconnect(); MV.near = null; }
+mvEnd(); MV.begun = MV.blocked = false;
 var v = mvEl(), sec = $('#step-movie');
 if (!v) return;
 v.muted = true;
-v.addEventListener('playing', function () { MV.blocked = false; });
+v.addEventListener('playing', function () { if (v !== mvEl()) return; MV.begun = true; MV.blocked = false; mvEnd(); });
 ['play', 'playing', 'pause'].forEach(function (k) { v.addEventListener(k, mvState); });
 if (mvUrl()) v.src = mvUrl();
 MV.seen = false;
@@ -1512,6 +1514,7 @@ api('getMovie', k).then(function (b64) {
 if (!b64) throw new Error('ムービーが ありません。');
 var bin = atob(b64), n = bin.length, u = new Uint8Array(n);
 for (var i = 0; i < n; i++) u[i] = bin.charCodeAt(i);
+MV.bytes[k] = u;
 MV.urls[k] = URL.createObjectURL(new Blob([u], { type: 'video/mp4' }));
 if (MV.loading === k) MV.loading = '';
 var v = mvEl();
@@ -1521,23 +1524,146 @@ mvSync();
 }
 function mvPlay(v) {
 var p = v.play();
-if (p && p.catch) p.catch(function (err) { if (err && err.name === 'NotAllowedError') MV.blocked = true; mvState(); });
+if (p && p.catch) p.catch(function (err) { if (err && err.name === 'NotAllowedError' && v === mvEl()) mvFilm(v); mvState(); });
+clearTimeout(MV.dog);
+MV.dog = setTimeout(function () {
+if (v === mvEl() && !MV.begun && !v.paused && v.readyState > 2 && !document.hidden) { v.pause(); mvFilm(v); }
+}, 5000);
+}
+function mvEnd() {
+if (MV.film) { MV.film.end(); MV.film = null; }
+if (MV.pic) { MV.pic.remove(); MV.pic = null; }
+}
+function mvFilm(v) {
+if (MV.film || MV.blocked) return;
+if (!window.VideoDecoder || !window.EncodedVideoChunk) { mvPic(v); return; }
+var k = mvKind(), cv = document.createElement('canvas'), none = function () {};
+var f = MV.film = { on: false, shown: false, play: none, pause: none, end: none };
+cv.className = 'mv-film'; cv.setAttribute('aria-hidden', 'true');
+Promise.resolve(MV.bytes[k] || fetch(mvUrl()).then(function (r) {
+if (!r.ok) throw new Error('movie ' + r.status);
+return r.arrayBuffer();
+}).then(function (b) { return (MV.bytes[k] = new Uint8Array(b)); })).then(function (u) {
+if (MV.film !== f) return;
+MV.film = filmMake(u, cv, mvState, function () { mvEnd(); mvPic(v); });
+v.parentNode.insertBefore(cv, v.nextSibling);
+mvSync();
+}).catch(function () { if (MV.film === f) { MV.film = null; mvPic(v); } });
+}
+function mvPic(v) {
+var src = 'img/movie_anim.webp?v=7d3f3494', im;
+if (v !== mvEl()) return;
+MV.blocked = true; mvState();
+if (!src || mvKind() !== 'sp') return;
+im = new Image(); im.className = 'mv-film'; im.alt = '';
+im.onload = function () {
+if (v !== mvEl() || !MV.blocked || MV.pic) return;
+MV.pic = im; v.parentNode.insertBefore(im, v.nextSibling); mvState();
+};
+im.src = src;
+}
+function mp4Read(u) {
+var d = new DataView(u.buffer, u.byteOffset, u.byteLength), b = {}, m = { list: [] }, g = function (p) { return d.getUint32(p); };
+(function walk(s, e) {
+while (s + 8 <= e) {
+var n = g(s), t = String.fromCharCode(u[s + 4], u[s + 5], u[s + 6], u[s + 7]);
+if (n < 8 || s + n > e) break;
+if (/^(moov|trak|mdia|minf|stbl|edts)$/.test(t)) walk(s + 8, s + n);
+else if (t === 'stsd') walk(s + 16, s + n);
+else if (t === 'avc1') { m.w = d.getUint16(s + 32); m.h = d.getUint16(s + 34); walk(s + 86, s + n); }
+else if (t === 'avcC') m.desc = u.slice(s + 8, s + n);
+else b[t] = s + 12;
+s += n;
+}
+})(0, u.length);
+var L = m.list, N = g(b.stsz + 4), one = g(b.stsz), sec = g(b.mdhd + 8), skip = b.elst ? g(b.elst + 8) : 0, i, j, k, p, c, per = 0, at = 0;
+for (k = 0, p = b.stts + 4; k < g(b.stts); k++, p += 8) for (j = g(p); j--; at += g(p + 4)) L.push({ t: at, d: g(p + 4) });
+if (b.ctts) for (i = k = 0, p = b.ctts + 4; k < g(b.ctts); k++, p += 8) for (j = g(p); j--;) L[i++].t += d.getInt32(p + 4);
+for (i = k = 0, c = 1; c <= g(b.stco); c++) {
+if (k < g(b.stsc) && g(b.stsc + 4 + k * 12) === c) per = g(b.stsc + 8 + k++ * 12);
+for (j = 0, p = g(b.stco + c * 4); j < per && i < N; j++, i++) { L[i].p = p; L[i].n = one || g(b.stsz + 8 + i * 4); p += L[i].n; }
+}
+if (b.stss) for (k = 1; k <= g(b.stss); k++) L[g(b.stss + k * 4) - 1].key = true;
+L.forEach(function (x) { x.key = !b.stss || !!x.key; x.t = Math.round((x.t - skip) * 1e6 / sec); x.d = Math.round(x.d * 1e6 / sec); });
+m.len = Math.round(at * 1e6 / sec);
+m.codec = 'avc1.' + [1, 2, 3].map(function (x) { return ('0' + m.desc[x].toString(16)).slice(-2); }).join('');
+if (N !== L.length || !L[0].key || i !== N) throw new Error('mp4');
+return m;
+}
+function filmMake(u, cv, change, fail) {
+var m = mp4Read(u), L = m.list, N = L.length, g = cv.getContext('2d');
+var dec = null, q = [], fed = 0, out = 0, clock = 0, last = 0, idle = 0, raf = 0, again = 0, dead = false;
+var me = { on: false, shown: false, play: play, pause: pause, end: end };
+cv.width = m.w; cv.height = m.h;
+function open() {
+var x = dec = new VideoDecoder({
+output: function (f) {
+if (x !== dec) { f.close(); return; }
+var i = q.length;
+while (i && q[i - 1].timestamp > f.timestamp) i--;
+q.splice(i, 0, f); out++;
+},
+error: function () { if (x === dec) broke(); }
+});
+fed = out = clock = idle = 0;
+x.configure({ codec: m.codec, codedWidth: m.w, codedHeight: m.h, description: m.desc, hardwareAcceleration: again % 2 ? 'prefer-software' : 'no-preference' });
+}
+function feed() {
+while (dec && dec.state === 'configured' && fed - out < 16 && q.length < 6) {
+var s = L[fed % N];
+dec.decode(new EncodedVideoChunk({ type: s.key ? 'key' : 'delta', timestamp: s.t + Math.floor(fed / N) * m.len, duration: s.d, data: u.subarray(s.p, s.p + s.n) }));
+fed++;
+}
+}
+function shut() {
+var x = dec; dec = null;
+q.forEach(function (f) { f.close(); }); q = [];
+try { if (x && x.state !== 'closed') x.close(); } catch (e) { /* もう とじている */ }
+}
+function broke() {
+again = out > 300 ? 1 : again + 1;
+shut();
+if (!dead && again > (me.shown ? 5 : 2)) { end(); fail(); }
+}
+function tick(now) {
+if (!me.on) return;
+var step = last ? Math.min(now - last, 100) : 0, f = null;
+last = now;
+try {
+if (!dec) open();
+if (q.length) clock += step * 1000;
+while (q.length && q[0].timestamp <= clock) { if (f) f.close(); f = q.shift(); }
+if (f) {
+g.drawImage(f, 0, 0, m.w, m.h); f.close();
+if (!me.shown && !g.getImageData(m.w >> 1, m.h >> 1, 1, 1).data[3]) throw new Error('film');
+me.shown = true;
+}
+idle = f || q.length ? 0 : idle + step;
+if (idle > 4000) broke(); else feed();
+} catch (e) { broke(); }
+if (me.on) raf = requestAnimationFrame(tick);
+}
+function play() { if (dead || me.on) return; me.on = true; last = 0; raf = requestAnimationFrame(tick); change(); }
+function pause() { if (!me.on) return; me.on = false; cancelAnimationFrame(raf); change(); }
+function end() { dead = true; me.on = false; cancelAnimationFrame(raf); shut(); cv.remove(); }
+return me;
 }
 function mvSync() {
 var v = mvEl();
 if (!v) return;
 var want = !!mvUrl() && MV.seen && MV.go && !MV.stop && !document.hidden && S.mode === 'order';
-if (want && v.paused) mvPlay(v);
+if (MV.film) { if (want) MV.film.play(); else MV.film.pause(); }
+else if (want && v.paused) mvPlay(v);
 else if (!want && !v.paused) v.pause();
 mvState();
 }
 function mvState() {
 var sec = $('#step-movie'), v = mvEl();
 if (!sec || !v) return;
-var playing = !!mvUrl() && !v.paused;
+var playing = MV.film ? MV.film.on : !!mvUrl() && !v.paused;
 sec.classList.toggle('is-playing', playing);
 sec.classList.toggle('is-loading', MV.loading === mvKind());
-sec.classList.toggle('is-auto', !playing && MV.go && !MV.stop && !MV.failed && !MV.blocked);
+sec.classList.toggle('is-auto', !playing && MV.go && !MV.stop && !MV.failed && (!MV.blocked || !!MV.pic));
 var pb = $('.mv-play', sec);
 if (pb) {
 var lb = playing ? 'ムービーを 止める' : MV.failed ? 'ムービーを 読みこみなおす' : 'ムービーを 再生';
@@ -1547,12 +1673,14 @@ if (pb.getAttribute('aria-label') !== lb) { pb.setAttribute('aria-label', lb); p
 function mvToggle() {
 var v = mvEl();
 if (!v) return;
-if (mvUrl() && !v.paused) { MV.stop = true; v.pause(); return; }
+if (MV.film ? MV.film.on && MV.film.shown : mvUrl() && !v.paused && MV.begun) { MV.stop = true; mvSync(); return; }
 MV.go = true; MV.stop = false;
 if (!mvUrl()) { MV.ready = true; mvLoad(); return; }
+if (MV.film && MV.film.shown) { mvSync(); return; }
 mvPlay(v);
 }
 document.addEventListener('visibilitychange', mvSync);
+window.addEventListener('pageshow', mvSync);
 function mvKick(e) {
 if (!MV.blocked) return;
 var t = e && e.target;
