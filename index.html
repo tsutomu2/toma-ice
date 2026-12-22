@@ -282,7 +282,10 @@ main.wrap>.movie:first-child{margin-top:0}
 .choice small{font-size:13px;color:var(--sub)}
 .choice[aria-pressed=true]{border-color:var(--btn);background:var(--sel);box-shadow:0 4px 0 #F4A3C6;color:var(--btn)}
 .choice[aria-pressed=true]::after{content:"✓";position:absolute;top:8px;right:10px;width:26px;height:26px;border-radius:50%;background:var(--btn);color:#fff;font-size:15px;font-weight:800;display:grid;place-items:center}
-@media(prefers-reduced-motion:no-preference){.choice[aria-pressed=true]{animation:tap .4s cubic-bezier(.3,1.7,.5,1)}@keyframes tap{40%{scale:1.06}}}
+@media(prefers-reduced-motion:no-preference){.choice[aria-pressed=true]{animation:tap .4s cubic-bezier(.3,1.7,.5,1)}@keyframes tap{40%{scale:1.06}}
+.choices.come .choice{animation:come .5s cubic-bezier(.3,1.6,.5,1) .38s}
+.choices.come .choice:nth-child(even){animation-delay:.48s}
+@keyframes come{45%{scale:1.05}}}
 
 .boxinfo{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:12px 14px;border-radius:var(--r);background:var(--sky2);border:2px dashed #A9DDF2}
 .boxart-btn{position:relative;flex:none;padding:0;border:0;background:none}
@@ -640,7 +643,7 @@ textarea.field{min-height:180px;line-height:1.7;resize:vertical}
 </style>
 </head>
 <body>
-<script>window.API_URL="https://script.google.com/macros/s/AKfycbyFYU7Ipoj5l4bOzNeyQXhLnS_QcKtjGWOd7ryCpyZPfOC_9Lubv0krzc_HIluvXL2C/exec";window.BOOT=(function(){var a=/(^|[?&])page=admin(&|$)/.test(location.search);if(a)document.title='管理ページ｜とーまくんのアイス屋さん';return{mode:a?'admin':'order',url:"https://tsutomu2.github.io/toma-ice/"};})();window.MENU0={"t": 1797954536359, "menu": {"products": [{"id": "1", "name": "ごきげんバニラ", "price": 300, "staff": 250, "stock": 4, "desc": "カップアイス 80ml", "image": "バニラ", "color": "#98CFE6"}, {"id": "2", "name": "にっこりイチゴ", "price": 300, "staff": 250, "stock": 6, "desc": "カップアイス 80ml", "image": "イチゴ", "color": "#CE7492"}, {"id": "3", "name": "ほっこり抹茶", "price": 300, "staff": 250, "stock": 6, "desc": "カップアイス 80ml", "image": "抹茶", "color": "#75893F"}], "open": true, "places": ["本社", "とーまくんのアイス屋さん（津山）"], "takes": ["本社", "とーまくんのアイス屋さん（津山）"], "pays": ["現金", "キャッシュレス"], "lines": ["いらっしゃいませ～！ とーまくんの アイス屋さんだよ～", "ひんやり おいしい カップアイス、あるよ～", "きょうは どの味に する？ まよっちゃうよね～", "ごきげんバニラで、ごきげんに なろうよ～", "にっこりイチゴを 食べたら、にっこり しちゃうよ～", "ほっこり抹茶で、ほっこり ひと休み だよ～", "すぐ食べるなら、本社か とーまくんのアイス屋さん（津山）に とどけるよ～", "お持ち帰りなら、発泡スチロールの 箱も かせるよ～", "ぼくを おすと、つぎの おはなしを するよ～", "初本課長に買ってもらって！"], "boxNote": "お持ち帰り用に、発泡スチロールの保冷ボックスを お貸しします。\n大きさ：たて 約27cm × よこ 約20cm × 高さ 約14cm", "lineUrl": "https://lin.ee/z83feBw", "coupon": {"title": "クリスマスプレゼント", "rate": 10, "yen": 0, "min": 500, "until": "", "num": true}}};</script>
+<script>window.API_URL="https://script.google.com/macros/s/AKfycbyFYU7Ipoj5l4bOzNeyQXhLnS_QcKtjGWOd7ryCpyZPfOC_9Lubv0krzc_HIluvXL2C/exec";window.BOOT=(function(){var a=/(^|[?&])page=admin(&|$)/.test(location.search);if(a)document.title='管理ページ｜とーまくんのアイス屋さん';return{mode:a?'admin':'order',url:"https://tsutomu2.github.io/toma-ice/"};})();window.MENU0={"t": 1797957142466, "menu": {"products": [{"id": "1", "name": "ごきげんバニラ", "price": 300, "staff": 250, "stock": 4, "desc": "カップアイス 80ml", "image": "バニラ", "color": "#98CFE6"}, {"id": "2", "name": "にっこりイチゴ", "price": 300, "staff": 250, "stock": 5, "desc": "カップアイス 80ml", "image": "イチゴ", "color": "#CE7492"}, {"id": "3", "name": "ほっこり抹茶", "price": 300, "staff": 250, "stock": 6, "desc": "カップアイス 80ml", "image": "抹茶", "color": "#75893F"}], "open": true, "places": ["本社", "とーまくんのアイス屋さん（津山）"], "takes": ["本社", "とーまくんのアイス屋さん（津山）"], "pays": ["現金", "キャッシュレス"], "lines": ["いらっしゃいませ～！ とーまくんの アイス屋さんだよ～", "ひんやり おいしい カップアイス、あるよ～", "きょうは どの味に する？ まよっちゃうよね～", "ごきげんバニラで、ごきげんに なろうよ～", "にっこりイチゴを 食べたら、にっこり しちゃうよ～", "ほっこり抹茶で、ほっこり ひと休み だよ～", "すぐ食べるなら、本社か とーまくんのアイス屋さん（津山）に とどけるよ～", "お持ち帰りなら、発泡スチロールの 箱も かせるよ～", "ぼくを おすと、つぎの おはなしを するよ～", "初本課長に買ってもらって！"], "boxNote": "お持ち帰り用に、発泡スチロールの保冷ボックスを お貸しします。\n大きさ：たて 約27cm × よこ 約20cm × 高さ 約14cm", "lineUrl": "https://lin.ee/z83feBw", "coupon": {"title": "クリスマスプレゼント", "rate": 10, "yen": 0, "min": 500, "until": "", "num": true}}};</script>
 <script>
 (function () {
 if (!window.API_URL || !window.fetch || !window.Promise || (window.google && google.script)) return;
@@ -1981,6 +1984,31 @@ var sec = document.getElementById(stepId); if (!sec) return;
 sec.classList.remove('has-err'); $$('.err', sec).forEach(function (x) { x.parentNode.removeChild(x); });
 }
 
+var STEPS = ['kind', 'items', 'pickup', 'take', 'box', 'place', 'pay', 'name'], upT = 0;
+function stepDone(k) { return k === 'items' ? linesNow().length > 0 : k === 'name' ? !!getName() : !!S[k]; }
+function pageTop(el) { var y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; }
+function stepUp(g, was, b) {
+clearTimeout(upT);
+$$('.choices.come').forEach(function (c) { c.classList.remove('come'); });
+var rest = STEPS.slice(STEPS.indexOf(g) + 1).filter(function (k) { var el = $('#step-' + k); return el && !el.hidden; });
+var to = rest.filter(function (k) { return !stepDone(k); })[0] || (was ? '' : rest[0]);
+if (!to) return;
+var r = b.getBoundingClientRect(), sec = $('#step-' + to);
+sec.classList.add('in');
+upT = setTimeout(function () { stepTo(sec, r.top + r.height / 2); }, 220);
+}
+function stepTo(sec, y) {
+if (!document.contains(sec) || sec.hidden) return;
+var bar = $('#main > .bar'), tip = $('#bar-tip'), hit = $('.choices', sec) || $('.field', sec), top = pageTop(sec), off = 14;
+var room = window.innerHeight - (bar ? bar.offsetHeight : 0) - (tip && !tip.hidden ? 54 : 0);
+if (hit) {
+var from = pageTop(hit) - top, h = hit.offsetHeight;
+off = Math.min(Math.max(14, Math.min(y, room * 0.5) - from - h / 2), room - 12 - from - h);
+if (!reduced()) { replay(hit, 'come'); setTimeout(function () { hit.classList.remove('come'); }, 1300); }
+}
+window.scrollTo({ top: Math.max(0, top - off), behavior: reduced() ? 'auto' : 'smooth' });
+}
+
 function summaryHtml(o) {
 var priced = num(o.total) !== null;
 var mixed = priced && o.lines.some(function (l) { return num(l.price) === null; });
@@ -2400,16 +2428,11 @@ else if (act === 'boxview') openBoxView();
 else if (act === 'photo') {
 galGo($('.gal-track', b.closest('.gal')), Number(b.getAttribute('data-i')) || 0, true);
 } else if (b.hasAttribute('data-pick')) {
-var g = b.getAttribute('data-pick');
+var g = b.getAttribute('data-pick'), was = S[g];
 S[g] = b.getAttribute('data-val');
 if (g === 'pickup') { if (S.pickup !== 'お持ち帰り') { S.box = ''; S.take = ''; } if (S.pickup !== 'すぐ食べる') S.place = ''; }
 refresh(); clearErr('step-' + g);
-var tk = $('#step-take');
-var next = g === 'take' ? (S.box ? null : $('#step-box'))
-: g !== 'pickup' ? null
-: S.pickup === 'お持ち帰り' ? (tk && !S.take ? tk : S.box ? null : $('#step-box'))
-: (S.place ? null : $('#step-place'));
-if (next && !next.hidden) next.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'nearest' });
+stepUp(g, was, b);
 } else if (act === 'review') review();
 else if (act === 'again') { S.view = 'form'; renderOrder(); scrollTop(); }
 }
@@ -2491,6 +2514,7 @@ main.addEventListener('wheel', onSlider, { passive: true, capture: true });
 main.addEventListener('touchmove', function (e) { if (SL.anim && e.target.closest && e.target.closest('.sl-track')) slHold(); }, { passive: true, capture: true });
 setInterval(slTick, 3500);
 setInterval(galTick, 400);
+['touchmove', 'wheel'].forEach(function (k) { main.addEventListener(k, function () { clearTimeout(upT); }, { passive: true }); });
 main.addEventListener('click', onMainClick);
 main.addEventListener('input', onMainInput);
 main.addEventListener('change', onMainChange);
