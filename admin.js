@@ -174,8 +174,9 @@ return '<li class="orow' + d.cls + '"><div class="o-top"><b class="o-no">No.' + 
 }
 function otrHtml(o) {
 var d = orderOf(o), items = String(o.text).replace(/(×\d+)、/g, '$1\n').split('\n'), small = function (t, c) { return t ? '<small' + (c ? ' class="' + c + '"' : '') + '>' + esc(t) + '</small>' : ''; };
-var line = d.line ? '<span class="' + (d.line === '送信済み' ? 'ok' : 'ng') + '">' + esc(d.line) + '</span>' : '<span class="ot-no">―</span>';
-var pay = '<b>' + esc(d.total || d.pay) + '</b>' + small(d.total && d.pay) + small(d.cut) + small(d.line && 'LINE ' + d.line, 'ot-in' + (d.line === '送信済み' ? '' : ' ng'));
+var ln = /^(送れず)（(.+)）$/.exec(d.line) || ['', d.line, ''], lc = ln[1] === '送信済み' ? 'ok' : /^送れず/.test(ln[1]) ? 'ng' : 'ot-no';
+var line = '<span class="' + lc + '">' + esc(ln[1] || '―') + '</span>' + small(ln[2]);
+var pay = '<b>' + esc(d.total || d.pay) + '</b>' + small(d.total && d.pay) + small(d.cut) + small(ln[1] && 'LINE ' + ln[1], 'ot-in' + (lc === 'ng' ? ' ng' : '')) + small(ln[2], 'ot-in');
 return '<tr class="orow-t' + d.cls + '"><td><b class="o-no">No.' + esc(o.no) + '</b>' + small(o.time) + '</td>' +
 '<td><b class="o-name">' + esc(o.name) + '</b>' + small(d.kind) + '</td>' +
 '<td class="o-text">' + items.map(esc).join('<br>') + (items.length > 1 && o.count ? small('あわせて ' + o.count + 'こ') : '') + '</td>' +
