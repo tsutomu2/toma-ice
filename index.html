@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>とーまくんのアイス屋さん</title>
+<meta name="description" content="とーまくんのアイス屋さんの 注文ページです。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFC9E0">
+<meta property="og:type" content="website">
+<meta property="og:title" content="とーまくんのアイス屋さん">
+<meta property="og:description" content="カップアイスの 注文ページ">
+<meta property="og:url" content="https://tsutomu2.github.io/toma-ice/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%A8%3C/text%3E%3C/svg%3E">
+<style>
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:#FFC9E0 radial-gradient(rgba(255,255,255,.7) 2.2px,transparent 2.8px) 0 0/22px 22px}
+iframe{position:fixed;top:0;left:0;display:block;width:100%;height:100%;border:0}
+</style>
+</head>
+<body>
+<iframe id="app" title="とーまくんのアイス屋さん 注文ページ" allow="autoplay; fullscreen; clipboard-write; web-share"></iframe>
+<script>
+/* とーまくんのアイス屋さん：入口ページ
+   Google の 注文ページ（Apps Script）を、この ページの 枠の 中に 出すだけです。
+   枠の 中に 出すと、Google の 帯（「このアプリケーションは…」）が 出ません。
+   アドレスの うしろ（?page=admin や、LINEログインから もどった ?code=…）は、そのまま 注文ページに わたします。 */
+(function () {
+  var EXEC = 'https://script.google.com/macros/s/AKfycbyFYU7Ipoj5l4bOzNeyQXhLnS_QcKtjGWOd7ryCpyZPfOC_9Lubv0krzc_HIluvXL2C/exec';
+  var ONCE = /^(code|state|error|error_description|friendship_status_changed)=/;
+  var q = location.search.replace(/^\?/, '');
+  /* wrap=1 は「入口ページから 来た」しるし（LINEログインの もどり先を 決めるのに つかえます） */
+  document.getElementById('app').src = EXEC + '?' + (q ? q + '&' : '') + 'wrap=1';
+  /* LINEログインの 1回きりの コードは、この ページの アドレスから 消す（読みなおしで 同じ コードを つかわないように） */
+  var parts = q ? q.split('&') : [];
+  var keep = parts.filter(function (kv) { return !ONCE.test(kv); });
+  if (keep.length !== parts.length && window.history && history.replaceState) {
+    history.replaceState(null, '', location.pathname + (keep.length ? '?' + keep.join('&') : '') + location.hash);
+  }
+})();
+</script>
+<noscript><p style="margin:24px;font:16px/1.6 sans-serif"><a href="https://script.google.com/macros/s/AKfycbyFYU7Ipoj5l4bOzNeyQXhLnS_QcKtjGWOd7ryCpyZPfOC_9Lubv0krzc_HIluvXL2C/exec">注文ページを ひらく</a></p></noscript>
+</body>
+</html>
