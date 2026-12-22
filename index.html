@@ -411,7 +411,7 @@ textarea.field{min-height:180px;line-height:1.7;resize:vertical}
 @media(prefers-reduced-motion:no-preference){.done-no{animation:stamp .5s cubic-bezier(.3,1.6,.5,1) both}@keyframes stamp{from{scale:.6;opacity:0}}}
 
 .panel{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:20px 18px;margin:22px 0}
-.panel.center{text-align:center}
+.panel.center,p.center{text-align:center}
 .panel.center img{width:120px;height:auto;margin:0 auto 8px;display:block}
 .panel h2{font-size:21px;font-weight:800;color:var(--head);margin-bottom:10px}
 
@@ -515,7 +515,9 @@ textarea.field{min-height:180px;line-height:1.7;resize:vertical}
 @media(min-width:900px){
 .pc{--toma:200px}
 .pc .app{max-width:1160px;min-height:0;margin:28px auto;border-radius:34px}
-.pc[data-mode=admin] .app{max-width:860px}
+.pc[data-mode=admin]:not(.shell) .app{max-width:920px}
+.adm0 .app{display:grid;align-content:center;max-width:920px;min-height:632px;margin:9vh auto 24px;border-radius:34px}
+.adm0 .hero,.adm0 .foot{display:none}
 .pc .wrap{padding-left:44px;padding-right:44px}
 .pc main.wrap{padding-top:28px;padding-bottom:40px}
 .pc .hero+main.wrap{padding-top:52px}
@@ -567,7 +569,7 @@ textarea.field{min-height:180px;line-height:1.7;resize:vertical}
 </style>
 </head>
 <body>
-<script>window.API_URL="https://script.google.com/macros/s/AKfycbyFYU7Ipoj5l4bOzNeyQXhLnS_QcKtjGWOd7ryCpyZPfOC_9Lubv0krzc_HIluvXL2C/exec";window.BOOT=(function(){var a=/(^|[?&])page=admin(&|$)/.test(location.search);if(a)document.title='管理ページ｜とーまくんのアイス屋さん';return{mode:a?'admin':'order',url:"https://tsutomu2.github.io/toma-ice/"};})();window.ADMIN_URL="admin.js?v=0418f105";window.MENU0={"t": 1797960345029, "menu": {"products": [{"id": "1", "name": "ごきげんバニラ", "price": 300, "staff": 250, "stock": 4, "desc": "カップアイス 80ml", "image": "バニラ", "color": "#98CFE6"}, {"id": "2", "name": "にっこりイチゴ", "price": 300, "staff": 250, "stock": 5, "desc": "カップアイス 80ml", "image": "イチゴ", "color": "#CE7492"}, {"id": "3", "name": "ほっこり抹茶", "price": 300, "staff": 250, "stock": 6, "desc": "カップアイス 80ml", "image": "抹茶", "color": "#75893F"}], "open": true, "places": ["本社", "とーまくんのアイス屋さん（津山）"], "takes": ["本社", "とーまくんのアイス屋さん（津山）"], "pays": ["現金", "キャッシュレス"], "lines": ["いらっしゃいませ～！ とーまくんの アイス屋さんだよ～", "ひんやり おいしい カップアイス、あるよ～", "きょうは どの味に する？ まよっちゃうよね～", "ごきげんバニラで、ごきげんに なろうよ～", "にっこりイチゴを 食べたら、にっこり しちゃうよ～", "ほっこり抹茶で、ほっこり ひと休み だよ～", "すぐ食べるなら、本社か とーまくんのアイス屋さん（津山）に とどけるよ～", "お持ち帰りなら、発泡スチロールの 箱も かせるよ～", "ぼくを おすと、つぎの おはなしを するよ～", "初本課長に買ってもらって！"], "boxNote": "お持ち帰り用に、発泡スチロールの保冷ボックスを お貸しします。\n大きさ：たて 約27cm × よこ 約20cm × 高さ 約14cm", "lineUrl": "https://lin.ee/z83feBw", "coupon": {"title": "クリスマスプレゼント", "rate": 10, "yen": 0, "min": 500, "until": "", "num": true}, "tx": {}}};</script>
+<script>window.API_URL="https://script.google.com/macros/s/AKfycbyFYU7Ipoj5l4bOzNeyQXhLnS_QcKtjGWOd7ryCpyZPfOC_9Lubv0krzc_HIluvXL2C/exec";window.BOOT=(function(){var a=/(^|[?&])page=admin(&|$)/.test(location.search);if(a)document.title='管理ページ｜とーまくんのアイス屋さん';return{mode:a?'admin':'order',url:"https://tsutomu2.github.io/toma-ice/"};})();window.ADMIN_URL="admin.js?v=0e4c8a92";window.MENU0={"t": 1797965550156, "menu": {"products": [{"id": "1", "name": "ごきげんバニラ", "price": 300, "staff": 250, "stock": 4, "desc": "カップアイス 80ml", "image": "バニラ", "color": "#98CFE6"}, {"id": "2", "name": "にっこりイチゴ", "price": 300, "staff": 250, "stock": 5, "desc": "カップアイス 80ml", "image": "イチゴ", "color": "#CE7492"}, {"id": "3", "name": "ほっこり抹茶", "price": 300, "staff": 250, "stock": 6, "desc": "カップアイス 80ml", "image": "抹茶", "color": "#75893F"}], "open": true, "places": ["本社", "とーまくんのアイス屋さん（津山）"], "takes": ["本社", "とーまくんのアイス屋さん（津山）"], "pays": ["現金", "キャッシュレス"], "lines": ["いらっしゃいませ～！ とーまくんの アイス屋さんだよ～", "ひんやり おいしい カップアイス、あるよ～", "きょうは どの味に する？ まよっちゃうよね～", "ごきげんバニラで、ごきげんに なろうよ～", "にっこりイチゴを 食べたら、にっこり しちゃうよ～", "ほっこり抹茶で、ほっこり ひと休み だよ～", "すぐ食べるなら、本社か とーまくんのアイス屋さん（津山）に とどけるよ～", "お持ち帰りなら、発泡スチロールの 箱も かせるよ～", "ぼくを おすと、つぎの おはなしを するよ～", "初本課長に買ってもらって！"], "boxNote": "お持ち帰り用に、発泡スチロールの保冷ボックスを お貸しします。\n大きさ：たて 約27cm × よこ 約20cm × 高さ 約14cm", "lineUrl": "https://lin.ee/z83feBw", "coupon": {"title": "クリスマスプレゼント", "rate": 10, "yen": 0, "min": 500, "until": "", "num": true}, "tx": {}}};</script>
 <script>
 (function () {
 if (!window.API_URL || !window.fetch || !window.Promise || (window.google && google.script)) return;
@@ -610,6 +612,7 @@ history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location
 }
 } catch (e) { /* なくてもOK */ }
 window.BOOT_Q = q;
+if (q.page === 'admin') document.documentElement.classList.add('adm0');
 window.BOOT_REQ = window.webCall('boot', [q], q.code ? { ms: 45000, one: true } : null);
 window.BOOT_REQ.catch(function () { /* 本体が うけとる（webStart） */ });
 })();
@@ -831,17 +834,24 @@ if (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) return false;
 return !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
 }
 function lineOnly() { return S.mode === 'order' ? isPC() && !S.line : S.pv === 'pc'; }
+var WIDE = window.matchMedia ? window.matchMedia('(min-width:900px)') : null;
+function bigOK() { return DEV.force ? DEV.force === 'pc' : isPC() || S.mode === 'admin' && !/iPhone|iPod|Android.*Mobile|Mobile.*Android/i.test(navigator.userAgent || ''); }
+function wide() { return S.mode === 'admin' && bigOK() && !!(WIDE && WIDE.matches); }
 function applyDevice() {
 var h = document.documentElement;
-h.classList.toggle('pc', isPC());
+h.classList.toggle('pc', bigOK());
 h.setAttribute('data-mode', S.mode);
+h.classList.remove('adm0'); if (S.mode !== 'admin') h.classList.remove('shell', 'gate');
+if (!(wide() && $('.side>.hero'))) heroHome();
+}
+function heroHome() {
 var hr = $('.hero'), mn = $('#main');
 if (hr && mn) {
 if (S.mode === 'order') { if (mn.nextElementSibling !== hr) mn.parentNode.insertBefore(hr, mn.nextSibling); }
 else if (mn.previousElementSibling !== hr) mn.parentNode.insertBefore(hr, mn);
 }
 }
-function heroOut() { var hr = $('.hero'); if (hr && hr.parentNode === $('#main')) applyDevice(); }
+function heroOut() { var hr = $('.hero'); if (hr && $('#main').contains(hr)) heroHome(); }
 function heroInForm() {
 var hr = $('.hero'), bar = $('#main > #step-coupon') || $('#main > .slider') || $('#main > .bar');
 if (hr && bar && S.mode === 'order') bar.parentNode.insertBefore(hr, bar);
@@ -1119,7 +1129,7 @@ if (key !== T.key) { T.key = key; T.i = 0; say(true); restartTalk(); }
 function restartTalk() {
 clearInterval(T.timer);
 T.timer = setInterval(function () {
-if (document.hidden || !heroSeen || reduced() || T.list.length < 2) return;
+if (document.hidden || !(heroSeen || wide()) || reduced() || T.list.length < 2) return;
 T.i = (T.i + 1) % T.list.length; say(true);
 }, 4600);
 }
@@ -2256,6 +2266,7 @@ if (e.animationName === 'hop' || e.animationName === 'nod') this.classList.remov
 $('#heart').addEventListener('click', onHeart);
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !S.busy) closeModal(); });
 if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { heroSeen = es[es.length - 1].isIntersecting; }).observe($('.hero'));
+if (WIDE && WIDE.addEventListener) WIDE.addEventListener('change', function () { if (S.mode === 'admin' && ADM) ADM.resize(); });
 render();
 if (S.mode === 'admin') adminIn();
 }
@@ -2323,7 +2334,7 @@ var h = lineChip(); if (h) sec.insertAdjacentHTML('beforeend', h);
 var X = {
 S: S, BOOT: BOOT, TX: TX, NAMES: NAMES, STAMP: STAMP, IMAGES: IMAGES, PW_KEY: PW_KEY,
 $: $, $$: $$, esc: esc, num: num, yen: yen, msg: msg, findP: findP, byData: byData, replay: replay, reduced: reduced, store: store, toast: toast, api: api,
-pic: pic, icon: icon, tx: tx, txt: txt, nameOf: nameOf, edit: function (f) { ED = f; }, openModal: openModal, closeModal: closeModal, hero: hero, heroOut: heroOut, fontMore: fontMore, keep: menuSave,
+pic: pic, icon: icon, tx: tx, txt: txt, nameOf: nameOf, edit: function (f) { ED = f; }, openModal: openModal, closeModal: closeModal, hero: hero, heroOut: heroOut, wide: wide, fontMore: fontMore, keep: menuSave,
 form: formHtml, pc: pcHtml, check: checkHtml, done: doneHtml, closed: closedHtml, cpTag: cpTagHtml, refresh: refresh, pickInfo: pickInfo, cpLabel: cpLabel, unitOf: unitOf, hasStaff: hasStaff
 };
 window.APP = {
