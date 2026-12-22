@@ -1,0 +1,564 @@
+(function(){var s=document.createElement('style');s.textContent=".cp-admin{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;padding:10px 14px;border-radius:14px;background:#FFF0F2;color:var(--ink);font-size:14px}\n.cp-admin.off{background:var(--soft);color:var(--sub)}\n.cp-admin svg{width:24px;height:24px;flex:none;stroke-width:3.4;color:#E8414F}\n.cp-admin p b{margin-right:6px}\n.cp-admin small{display:block;color:var(--sub);font-size:12px}\n.lbl{display:block;font-weight:800;font-size:15px;margin:14px 0 6px}\n.login .lbl{margin-top:0}\n.login .btn{margin-top:14px}\n.login .hint{margin:14px 0 0}\n.back{margin-top:16px;text-align:center}\n.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 6px}\n.sheet-url{margin:0 0 10px;font-size:12.5px;line-height:1.6;color:var(--sub);word-break:break-all}\n.sheet-url a{color:var(--head);font-weight:700}\n.switch{display:flex;align-items:center;gap:10px;font-weight:800}\n.switch .on{color:var(--head)}\n.switch .off{color:var(--pinkd)}\n.toggle{position:relative;width:62px;height:36px;flex:none;border-radius:99px;border:0;background:#C9CFDD;padding:0}\n.toggle::after{content:\"\";position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:translate .2s}\n.toggle[aria-pressed=true]{background:var(--btn)}\n.toggle[aria-pressed=true]::after{translate:26px 0}\n.links{display:flex;flex-wrap:wrap;gap:8px}\n.tabs{display:flex;gap:2px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;margin:10px 0 18px;box-shadow:inset 0 -2px 0 var(--line)}\n.tabs button{flex:none;min-height:48px;padding:8px 12px;border:0;border-bottom:4px solid transparent;background:none;color:var(--sub);font-weight:800;font-size:15px}\n.tabs button[aria-selected=true]{color:var(--head);border-bottom-color:var(--btn)}\n@media(max-width:389px){.tabs button{padding:8px 6px}}\n.badge{display:inline-grid;place-items:center;min-width:22px;height:22px;margin-left:4px;padding:0 6px;border-radius:99px;background:var(--pinkd);color:#fff;font-size:12px;vertical-align:2px}\n.panel-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}\n.panel-head h2{margin:0}\n.alist{display:grid;gap:10px}\n.arow{display:grid;grid-template-columns:clamp(76px,22vw,96px) minmax(0,1fr) auto;grid-template-areas:\"pic body edit\" \"stock stock stock\";gap:10px 12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:12px 14px}\n.arow.is-off{background:var(--soft)}\n.arow>.pic{grid-area:pic;width:100%;height:auto;aspect-ratio:1;box-shadow:0 3px 8px rgba(35,49,140,.15)}\n.arow-body{grid-area:body}\n.arow>.btn{grid-area:edit}\n.arow h3{font-size:20px;font-weight:800;line-height:1.3}\n.arow .desc{font-size:14px}\n.aprice{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;margin:2px 0 8px;font-size:14px;font-weight:800;line-height:1.35;color:var(--pinkd)}\n.aprice b{font-size:21px}\n.aprice .st{color:#2F6FB6}\n.aprice.none{color:var(--sub)}\n.pill{min-height:34px;padding:2px 14px;border-radius:99px;border:2px solid var(--btn);background:var(--btn);color:#fff;font-weight:800;font-size:13px}\n.pill.off{background:transparent;border-color:var(--line);color:var(--sub)}\n.pill.todo{background:var(--pinkd);border-color:var(--pinkd)}\n.stockctl{grid-area:stock;display:flex;align-items:center;gap:8px;padding-top:10px;border-top:2px dashed var(--line)}\n.stockctl .lbl{margin:0 4px 0 0}\n.snum{width:86px;min-height:46px;text-align:center;font-size:20px;font-weight:800;border-radius:12px;border:2px solid var(--line);background:var(--card)}\n.snum:focus{outline:none;border-color:var(--btn)}\n.saved{color:var(--sub);font-size:13px;margin-left:auto}\n.olist{list-style:none;margin:0;padding:0;display:grid;gap:10px}\n.orow{background:var(--card);border:2px solid var(--line);border-radius:var(--r);padding:12px 14px}\n.orow.is-done{background:var(--soft)}\n.o-top{display:flex;align-items:center;gap:10px}\n.o-no{font-size:20px;font-weight:800;color:var(--pinkd)}\n.is-done .o-no{color:var(--sub)}\n.o-time{color:var(--sub);font-size:14px;white-space:nowrap}\n.o-top .pill{margin-left:auto}\n.o-name{font-size:17px;font-weight:800;margin-top:4px}\n.o-meta{color:var(--sub);font-size:14px}\n.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}\n.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}\n.opt{display:flex;align-items:center;gap:10px;padding:8px 10px;border:2px solid var(--line);border-radius:14px;font-size:14px;font-weight:700;cursor:pointer}\n.opt:has(input:checked){border-color:var(--btn);background:var(--sel)}\n.opt input,.sw input{position:absolute;opacity:0;width:1px;height:1px}\n.opt:focus-within,.sw:focus-within span{outline:3px solid var(--btn);outline-offset:2px}\n.sws{display:flex;flex-wrap:wrap;gap:10px}\n.sw{position:relative;cursor:pointer}\n.sw span{display:block;width:40px;height:40px;border-radius:50%;background:var(--c);border:3px solid var(--card);box-shadow:0 0 0 2px var(--line)}\n.sw input:checked+span{box-shadow:0 0 0 3px var(--btn)}\n.check{display:flex;align-items:center;gap:10px;margin-top:16px;font-weight:800}\n.check input{width:24px;height:24px;accent-color:var(--btn)}\n.lineprev{margin:0 0 18px;text-align:left}\n.lineprev-head{margin-bottom:6px;font-size:13px;font-weight:800;color:var(--sub)}\n.lineprev-chat{padding:12px;border-radius:16px;background:#8CABD9}\n.lineprev-who{margin:0 0 4px 4px;font-size:12px;font-weight:700;color:#fff}\n.lineprev-bubble{display:inline-block;max-width:94%;padding:10px 14px;border-radius:4px 18px 18px 18px;background:#fff;color:#111;font-size:14px;line-height:1.65;white-space:pre-wrap;word-break:break-word}\n.urlbox{min-height:0!important;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace!important;word-break:break-all;resize:none}\n.ok{color:var(--ok)}\n.ng{color:var(--pinkd)}\n.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}\n.pills button{min-height:42px;padding:6px 16px;border-radius:99px;border:2px solid var(--line);background:#fff;color:var(--sub);font-weight:800;font-size:14.5px}\n.pills button[aria-pressed=true]{border-color:var(--btn);background:var(--btn);color:#fff}\n.tx{border-radius:5px;outline:2px dashed #F07BAE;outline-offset:2px;cursor:pointer;-webkit-tap-highlight-color:transparent}\n.tx:hover,.tx:focus-visible{outline-style:solid;outline-color:var(--btn)}\n.tx.mod{background:linear-gradient(transparent 62%,#FFE45C 62%)}\n.tx.none{font-size:12px;font-weight:700;opacity:.6}\n.btn.primary .tx,.btn.line .tx,.sl-btn .tx,.bx-tag .tx,.soldout .tx,.cp-tag .tx{outline-color:rgba(255,255,255,.85)}\n.btn.primary .tx.mod,.btn.line .tx.mod,.sl-btn .tx.mod,.soldout .tx.mod,.cp-tag .tx.mod{background:linear-gradient(transparent 88%,#FFE45C 88%)}\ninput.field[data-tx]{outline:2px dashed #F07BAE;outline-offset:2px;cursor:pointer}\n@media(prefers-reduced-motion:no-preference){.tx-now{animation:txnow 1.1s ease}@keyframes txnow{0%,70%{background-color:#FFE45C}}}\n.pv{position:relative;max-width:430px;margin:0 auto 22px;padding:14px 16px 0;border:4px solid var(--line);border-radius:30px;background:#fff;overflow:hidden}\n.pv::before{content:\"見本\";position:absolute;right:14px;top:10px;z-index:4;padding:1px 11px;border-radius:99px;background:var(--navy);color:#fff;font-size:12px;font-weight:800}\n.pv .step{margin:26px 0}\n.pv>.step:first-child{margin-top:8px}\n.pv .bar{position:relative;margin-top:66px}\n.pv *:not(.tx-now){animation:none!important}\n.pv h2 .tx{width:fit-content;max-width:100%}\n.pv .sl-stamps .stp:first-child{opacity:1}\n.pv .sl-view{overflow:visible;box-shadow:none}\n.pv .sl-track{display:grid;gap:12px;overflow:visible}\n.pv .slide{border-radius:22px;cursor:default}\n.pv .sl-ctrl{display:none}\n.pv .gal-track,.pv .bar-tip{cursor:default}\n.pv .panel{margin:20px 0}\n.pv .done{padding-top:18px}\n.pv-card{padding:16px 0 18px}\n.pv-sign{margin:-14px -16px 0;padding:26px 18px 24px;color:var(--navy);background:radial-gradient(rgba(255,255,255,.75) 2.6px,transparent 3.2px) 0 0/26px 26px,var(--pop)}\n@media(max-width:480px){.pv{margin:0 -12px 22px;padding:14px 8px 0}.pv-sign{margin:-14px -8px 0;padding:26px 14px 24px}}\n.pv-xm{width:max-content;max-width:100%;margin-bottom:10px;padding:2px 16px;border:3px solid #fff;border-radius:99px;background:#E8414F;color:#fff;font-size:14px;font-weight:800}\n.pv-xm .tx{outline-color:rgba(255,255,255,.85)}\n.pv-name{margin-bottom:14px;font-size:38px;font-weight:800;line-height:1.2;text-shadow:2px 0 #fff,-2px 0 #fff,0 2px #fff,0 -2px #fff}\n.txrows{display:grid;gap:8px;margin:0 0 22px}\n.txrow{position:relative;display:block;width:100%;padding:9px 38px 10px 14px;border:2px solid var(--line);border-radius:16px;background:#fff;text-align:left}\n.txrow small{display:block;font-size:12.5px;font-weight:700;color:var(--sub)}\n.txrow b{display:block;font-size:15.5px;font-weight:800;line-height:1.5}\n.txrow.mod b{width:fit-content;background:linear-gradient(transparent 62%,#FFE45C 62%)}\n.txrow::after{content:\"\";position:absolute;right:16px;top:50%;width:9px;height:9px;border:solid var(--btn);border-width:3px 3px 0 0;translate:0 -50%;rotate:45deg}\n.tx-was{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding:10px 14px;border-radius:14px;background:var(--soft);font-size:14px}\n.tx-was p{flex:1 1 190px}\n.tx-was small{display:block;font-size:12px;font-weight:700;color:var(--sub)}\n#tx-in{min-height:0;font-size:18px}\n.lp{padding:14px}\n.lp .lineprev-bubble{max-width:100%;padding:14px 16px;font-size:15.5px;line-height:1.9;white-space:normal}\n.lp-top{margin-bottom:1.1em}\n.lp-end{margin-top:1.1em}\n.lp-off{opacity:.55;text-decoration:line-through}\n.lp-more{margin:4px 0 0;text-align:center}\n.fold{margin:22px 0;border:2px solid var(--line);border-radius:var(--r);background:var(--card)}\n.fold>summary{padding:13px 16px;font-weight:800;color:var(--head);cursor:pointer}\n.fold>div{padding:2px 16px 18px}\n.sets{margin-top:14px}\n.set{margin:0 0 16px}\n.set .hint{margin-bottom:0}\n.set .btn.wide{margin-top:18px}\n.set .cp-admin{margin:0}\n.field.low{min-height:0}\nselect.field{appearance:auto}\ninput[type=date].field{min-width:0;-webkit-appearance:none;appearance:none}\n.o-do{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:6px}\n.o-do .btn.small{min-height:38px;padding:3px 15px;font-size:13px}\n.o-do .btn.danger{border-color:#E7C3CF}\n.o-cut{margin-left:auto;font-size:13px;font-weight:800;color:var(--sub)}\n.is-cut .o-text,.is-cut .o-name{color:var(--sub);text-decoration:line-through}\n@media(min-width:900px){\n.pc .sets{columns:2;column-gap:18px}\n.pc .set{break-inside:avoid}\n.pc .lp{max-width:560px;margin-left:auto;margin-right:auto}\n.pc .txwrap{display:grid;grid-template-columns:430px minmax(0,1fr);gap:26px;align-items:start}\n.pc .txside>.lbl:first-child,.pc #pv-rows:first-child>.lbl{margin-top:0}\n.pc .pv .step{max-width:none;margin:26px 0}\n.pc .pv .step>h2{font-size:21px}\n.pc .pv .cards{grid-template-columns:minmax(0,1fr);gap:22px}\n.pc .pv .slide{min-height:226px;padding:18px 14px 18px 18px;gap:8px;grid-template-columns:minmax(0,1fr) auto}\n.pc .pv .slide::before{width:220px;height:220px;right:-46px;top:-36px}\n.pc .pv .sl-deco{display:none}\n.pc .pv .sl-pic{width:150px}\n.pc .pv .sl-name{font-size:25px}\n.pc .pv .sl-desc{font-size:13px}\n.pc .pv .sl-price{font-size:25px}\n.pc .pv .sl-btn{min-height:44px;padding:6px 18px;font-size:15px}\n.pc .pv .lo-box{grid-template-columns:minmax(0,1fr);gap:20px;padding:22px 20px}\n.pc .pv .bar{margin:66px -16px 0;padding-left:16px;padding-right:16px}\n}";document.head.appendChild(s);})();
+window.ADMIN_JS = function (X) {
+'use strict';
+var S = X.S, BOOT = X.BOOT, TX = X.TX, NAMES = X.NAMES, IMAGES = X.IMAGES, PW_KEY = X.PW_KEY, $ = X.$, $$ = X.$$, esc = X.esc, num = X.num, yen = X.yen, msg = X.msg;
+var findP = X.findP, byData = X.byData, replay = X.replay, store = X.store, toast = X.toast, api = X.api, pic = X.pic, icon = X.icon, tx = X.tx, nameOf = X.nameOf;
+var openModal = X.openModal, closeModal = X.closeModal;
+var LINE_WORDS = {
+'line.top': 'ご注文ありがとうございます！\nとーまくんのアイス屋さんです\ud83c\udf68',
+'line.no': '注文番号', 'line.name': 'お名前', 'line.kind': '区分', 'line.items': 'ご注文', 'line.sub': '小計', 'line.cp': 'クーポン', 'line.total': '合計',
+'line.pickup': '受け取り', 'line.take': '受け取る場所', 'line.place': '場所', 'line.box': 'レンタルボックス', 'line.pay': 'お支払い',
+'line.end': '準備ができたら お届けします。\n（このメッセージは 自動で 送っています）',
+'kind.all': '一般', 'kind.all2': '定価', 'kind.staff': 'トーシン従業員', 'kind.staff2': '従業員価格',
+'pickup.take': 'お持ち帰り', 'pickup.eat': 'すぐ食べる', 'box.yes': '必要', 'box.no': '不要', 'pay.cash': '現金', 'pay.less': 'キャッシュレス'
+};
+var LINE_NAMES = { '一般': 'kind.all', '従業員': 'kind.staff', 'お持ち帰り': 'pickup.take', 'すぐ食べる': 'pickup.eat', '必要': 'box.yes', '不要': 'box.no', '現金': 'pay.cash', 'キャッシュレス': 'pay.less' };
+function lineWord_(tx, k) { return tx && typeof tx[k] === 'string' ? tx[k] : LINE_WORDS[k] || ''; }
+function lineEndKey_(tx, take) { return take && tx && typeof tx['line.end2'] === 'string' ? 'line.end2' : 'line.end'; }
+function lineRows_(o, tx) {
+var yen = function (n) { return '¥' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); };
+var name = function (v) { return LINE_NAMES[v] ? lineWord_(tx, LINE_NAMES[v]) : v; };
+var rows = [], add = function (k, v, more) { rows.push({ k: k, head: lineWord_(tx, k), v: v, more: more || [] }); };
+var priced = o.total !== null && o.total !== undefined;
+var mixed = priced && o.lines.some(function (l) { return l.price === null || l.price === undefined; });
+var take = o.pickup === 'お持ち帰り';
+add('line.no', o.no);
+add('line.name', o.name + ' さん');
+if (o.kind) { var sub = lineWord_(tx, o.kind === '従業員' ? 'kind.staff2' : 'kind.all2'); add('line.kind', name(o.kind) + (sub ? '（' + sub + '）' : '')); }
+add('line.items', '', o.lines.map(function (l) {
+return '・' + l.name + ' ×' + l.qty + (priced && l.price !== null && l.price !== undefined ? '　' + yen(l.price * l.qty) : '');
+}));
+if (o.off) { add('line.sub', yen(o.sub)); add('line.cp', o.coupon + '　−' + yen(o.off)); }
+add('line.total', o.count + 'こ' + (priced ? '　' + yen(o.total) + (mixed ? '（値段未定の分を のぞく）' : '') : ''));
+add('line.pickup', name(o.pickup));
+if (o.place) add(take ? 'line.take' : 'line.place', o.place);
+if (take) add('line.box', name(o.box));
+if (o.pay) add('line.pay', name(o.pay));
+return rows;
+}
+function lineText_(o, tx) {
+var out = [], top = lineWord_(tx, 'line.top'), end = lineWord_(tx, lineEndKey_(tx, o.pickup === 'お持ち帰り'));
+if (top) out.push(top, '');
+lineRows_(o, tx).forEach(function (r) {
+if (r.head) out.push('【' + r.head + '】' + r.v);
+out = out.concat(r.more);
+});
+if (end) out.push('', end);
+return out.join('\n');
+}
+var IMAGE_CHOICES = [['', 'なし（色のアイコン）'], ['バニラ', 'バニラ（写真3まい）'], ['イチゴ', 'イチゴ（写真3まい）'], ['抹茶', '抹茶（写真3まい）'], ['チョコ', 'チョコの写真'], ['ラムレーズン', 'ラムレーズンの写真']];
+var COLORS = ['#98CFE6', '#CE7492', '#75893F', '#F2D28B', '#8B5A3C', '#F4B2BA', '#4979BC', '#B9A3D9'];
+var LINES = ['おしごと おつかれさま～！', '注文が 入ったら「注文」を 見てね～', 'お届けしたら「未対応」を おして「済」に してね～', '在庫や 値段は「商品」で かえられるよ～', 'LINEに とどく 文は「LINE」で かえられるよ～', '注文ページの 文や ぼくの セリフは「画面の文」で かえられるよ～', '場所や クーポンは「設定」で かえられるよ～'];
+var TABS = [['orders', '注文'], ['stock', '商品'], ['line', 'LINE'], ['text', '画面の文'], ['set', '設定']];
+var SCRS = [['form', '注文'], ['check', '確認'], ['done', '注文の あと'], ['close', 'お休み中'], ['pc', 'パソコン'], ['sign', '看板と セリフ']];
+var folds = {};
+
+function render() {
+X.heroOut();
+$('#main').innerHTML = S.admin ? adminHtml() : loginHtml();
+if (S.admin) { keep(); X.fontMore([S.admin.tx, S.admin.settings, S.admin.lines, S.admin.products, S.admin.orders]); }
+if (S.admin && S.tab === 'text') pvDraw();
+X.hero('とーまくんのアイス屋さん', '管理ページ');
+}
+function loginHtml() {
+return '<section class="panel login"><h2>管理ページに 入る</h2><form id="login-form" novalidate>' +
+'<label class="lbl" for="pw">パスワード</label><input id="pw" class="field" type="password" autocomplete="current-password"' + (BOOT.numPw ? ' inputmode="numeric" pattern="[0-9]*"' : '') + '>' +
+'<p class="err" id="login-err" hidden></p><button class="btn primary wide" type="submit">入る</button></form></section>' +
+'<p class="back">' + linkBtn('order', '注文ページに もどる', BOOT.url, '_top') + '</p>';
+}
+function login(pw, quiet) {
+var btn = $('#login-form button');
+if (btn) { btn.disabled = true; btn.textContent = '確認中…'; }
+api('adminLogin', pw).then(function (data) {
+S.pw = pw; S.admin = data; store(PW_KEY, pw); render();
+}).catch(function (e) {
+var t = msg(e), bad = /パスワード|まちがい/.test(t);
+if (bad) store(PW_KEY, null);
+if (btn) { btn.disabled = false; btn.textContent = '入る'; }
+var er = $('#login-err');
+if (er && !(quiet && bad)) { er.hidden = false; er.textContent = t; }
+});
+}
+function keep() {
+var m = S.admin.menu, t = {};
+Object.keys(S.admin.tx).forEach(function (k) { if (k.indexOf('line.') !== 0) t[k] = S.admin.tx[k]; });
+m.tx = t; m.open = S.admin.open;
+m.products.forEach(function (p) { var a = findP(S.admin.products, p.id); if (a) p.stock = a.stock; });
+X.keep(m);
+}
+function fail(e) {
+var t = msg(e); toast(t);
+if (/パスワード/.test(t)) { S.admin = null; S.pw = ''; store(PW_KEY, null); closeModal(); render(); }
+}
+function isOff(o) { return String(o.status).indexOf('取り消し') === 0; }
+function adminHtml() {
+if (!TABS.some(function (t) { return t[0] === S.tab; })) S.tab = 'orders';
+var wait = S.admin.orders.filter(function (o) { return o.status !== '済' && !isOff(o); }).length;
+return barHtml() + '<div class="tabs" role="tablist">' + TABS.map(function (t) {
+return '<button type="button" role="tab" data-tab="' + t[0] + '" aria-selected="' + (S.tab === t[0]) + '">' + t[1] + (t[0] === 'orders' && wait ? '<span class="badge">' + wait + '</span>' : '') + '</button>';
+}).join('') + '</div>' +
+'<section role="tabpanel">' + { orders: ordersHtml, stock: stockHtml, line: lineHtml, text: textHtml, set: setHtml }[S.tab]() + '</section>';
+}
+function barHtml() {
+var a = S.admin;
+return '<div class="toolbar"><div class="switch"><span id="open-label">注文の受付</span>' +
+'<button type="button" class="toggle" data-act="open" aria-pressed="' + a.open + '" aria-labelledby="open-label"></button>' +
+'<b class="' + (a.open ? 'on' : 'off') + '">' + (a.open ? '受付中' : '停止中') + '</b></div>' +
+'<div class="links">' + linkBtn('order', '注文ページを見る', BOOT.url || a.url, '_top') + '</div></div>';
+}
+function pills(attr, list, now) {
+return '<div class="pills">' + list.map(function (x) { return '<button type="button" ' + attr + '="' + x[0] + '" aria-pressed="' + (x[0] === now) + '">' + esc(x[1]) + '</button>'; }).join('') + '</div>';
+}
+function fold(k, title, html) { return '<details class="fold" data-fold="' + k + '"' + (folds[k] ? ' open' : '') + '><summary>' + title + '</summary><div>' + html + '</div></details>'; }
+function linkBtn(kind, label, url, target) {
+if (BOOT.demo) return '<button type="button" class="btn small" data-act="demo-go" data-go="' + kind + '">' + label + '</button>';
+return url ? '<a class="btn small" href="' + esc(url) + '" target="' + target + '" rel="noopener">' + label + '</a>' : '';
+}
+
+function ordersHtml() {
+var on = S.admin.orders.filter(function (o) { return !isOff(o); }), off = S.admin.orders.filter(isOff);
+return '<div class="panel-head"><h2>注文</h2><button type="button" class="btn small" data-act="reload">最新にする</button></div>' +
+'<p class="hint">お届けしたら「未対応」を おして「済」に してね。</p>' +
+(on.length ? '<ol class="olist">' + on.map(orowHtml).join('') + '</ol>' : '<p class="empty">まだ 注文は ありません。</p>') +
+(S.admin.more ? '<div class="row"><button type="button" class="btn" data-act="more">もっと 見る</button></div>' : '') +
+(off.length ? fold('off', '取り消した 注文（' + off.length + '）', '<ol class="olist">' + off.map(orowHtml).join('') + '</ol>') : '');
+}
+function orowHtml(o) {
+var done = o.status === '済', off = isOff(o), no = ' data-no="' + esc(o.no) + '"';
+var meta = [
+o.kind && o.kind !== '―' ? nameOf(o.kind) : '',
+nameOf(o.pickup),
+(o.pickup === 'すぐ食べる' || o.pickup === 'お持ち帰り') && o.place && o.place !== '―' ? o.place : '',
+o.pickup === 'お持ち帰り' && o.box ? 'ボックス' + nameOf(o.box) : '',
+nameOf(o.pay),
+num(o.total) !== null ? yen(o.total) : '',
+num(o.off) ? 'クーポン −' + yen(o.off) : '',
+o.line && o.line !== '―' ? 'LINE ' + o.line : ''
+].filter(Boolean).join('・');
+return '<li class="orow' + (done || off ? ' is-done' : '') + (off ? ' is-cut' : '') + '"><div class="o-top"><b class="o-no">No.' + esc(o.no) + '</b><span class="o-time">' + esc(o.time) + '</span>' +
+(off ? '<span class="o-cut">' + (o.status === '取り消し' ? '在庫は そのまま' : '在庫に もどした') + '</span>'
+: '<button type="button" class="pill ' + (done ? 'off' : 'todo') + '" data-act="ostatus"' + no + ' aria-pressed="' + done + '">' + (done ? '済' : '未対応') + '</button>') + '</div>' +
+'<p class="o-name">' + esc(o.name) + '</p><p class="o-text">' + esc(o.text) + (o.count ? '（' + esc(o.count) + 'こ）' : '') + '</p><p class="o-meta">' + esc(meta) + '</p>' +
+'<div class="o-do">' + (off
+? '<button type="button" class="btn small" data-act="oback"' + no + '>もとに もどす</button><button type="button" class="btn small danger" data-act="odel"' + no + '>消す</button>'
+: '<button type="button" class="btn small danger" data-act="ocut"' + no + '>取り消す</button>') + '</div></li>';
+}
+function openCut(no) {
+var o = S.admin.orders.filter(function (x) { return String(x.no) === String(no); })[0]; if (!o) return;
+openModal('<h2 id="md-title">No.' + esc(o.no) + ' を 取り消しますか？</h2><p class="o-name">' + esc(o.name) + ' さん</p><p>' + esc(o.text) + '</p>' +
+'<label class="check"><input type="checkbox" id="cut-back" checked>アイスを 在庫に もどす</label>' +
+'<p class="hint small">お客さんの LINEには、お知らせは とどきません。</p><p class="err" id="f-err" role="alert" hidden></p>' +
+'<div class="row"><button type="button" class="btn" data-act="close">もどる</button><button type="button" class="btn primary" data-act="ocut-go" data-no="' + esc(o.no) + '">取り消す</button></div>');
+}
+function sent(b, p, text) {
+b.disabled = true;
+p.then(function (res) { S.admin = res; closeModal(); render(); toast(text + (res.note ? '（' + res.note + '）' : '')); })
+.catch(function (e) { b.disabled = false; if ($('#modal').hidden) fail(e); else formErr(msg(e)); });
+}
+
+function stockHtml() {
+var ps = S.admin.products;
+return '<div class="panel-head"><h2>在庫と商品</h2><button type="button" class="btn primary small" data-act="new">＋ 商品を登録</button></div>' +
+'<p class="hint">「−」「＋」や 数字を変えると、すぐに保存されます。定価・従業員価格は「編集」で 入れると、注文ページに 金額が出ます。</p>' +
+(ps.length ? '<div class="alist">' + ps.map(arowHtml).join('') + '</div>' : '<p class="empty">まだ商品が ありません。「＋ 商品を登録」から 入れてください。</p>');
+}
+function apriceHtml(p) {
+var l = num(p.price), st = num(p.staff);
+if (l === null && st === null) return '<p class="aprice none">値段：まだ</p>';
+return '<p class="aprice">' + (l !== null ? '<span>定価 <b>' + yen(l) + '</b></span>' : '') +
+(st !== null ? '<span class="st">従業員 <b>' + yen(st) + '</b></span>' : '') + '</p>';
+}
+function arowHtml(p) {
+return '<article class="arow' + (p.active ? '' : ' is-off') + '" data-id="' + esc(p.id) + '">' + pic(p, 96) +
+'<div class="arow-body"><h3>' + esc(p.name) + '</h3>' + (p.desc ? '<p class="desc">' + esc(p.desc) + '</p>' : '') + apriceHtml(p) +
+'<button type="button" class="pill' + (p.active ? '' : ' off') + '" data-act="active" aria-pressed="' + p.active + '">' + (p.active ? '販売中' : '休止中') + '</button></div>' +
+'<button type="button" class="btn small" data-act="edit">編集</button>' +
+'<div class="stockctl"><span class="lbl">在庫</span>' +
+'<button type="button" class="qbtn" data-act="sdec" aria-label="' + esc(p.name) + 'の在庫を へらす">−</button>' +
+'<input class="snum" type="number" inputmode="numeric" min="0" step="1" value="' + esc(p.stock) + '" aria-label="' + esc(p.name) + 'の在庫数">' +
+'<button type="button" class="qbtn plus" data-act="sinc" aria-label="' + esc(p.name) + 'の在庫を ふやす">＋</button>' +
+'<span class="saved" aria-live="polite"></span></div></article>';
+}
+function mark(row, text) {
+var s = row && $('.saved', row); if (!s) return;
+s.textContent = text; clearTimeout(s._t);
+if (text !== '保存中…') s._t = setTimeout(function () { s.textContent = ''; }, 2500);
+}
+function applyStock(r) {
+var p = findP(S.admin.products, r.id); if (p) p.stock = r.stock;
+keep();
+var row = byData('.arow', 'data-id', r.id), inp = row && $('.snum', row);
+if (inp && !S.pending[r.id] && document.activeElement !== inp) inp.value = r.stock;
+return row;
+}
+function bumpStock(id, d, row) {
+var inp = $('.snum', row), before = Math.max(0, parseInt(inp.value, 10) || 0), after = Math.max(0, before + d);
+if (after === before) return;
+inp.value = after;
+S.pending[id] = (S.pending[id] || 0) + (after - before);
+mark(row, '保存中…');
+clearTimeout(S.timers[id]);
+S.timers[id] = setTimeout(function () {
+var delta = S.pending[id]; delete S.pending[id];
+if (!delta) return;
+api('adminStock', S.pw, id, delta, 'add').then(function (r) { mark(applyStock(r), '保存しました'); }).catch(fail);
+}, 600);
+}
+function setStock(input) {
+var row = input.closest('.arow'), id = row.getAttribute('data-id'), v = Math.floor(Number(input.value));
+if (input.value === '' || isNaN(v) || v < 0) { var p = findP(S.admin.products, id); input.value = p ? p.stock : 0; return; }
+input.value = v; clearTimeout(S.timers[id]); delete S.pending[id];
+mark(row, '保存中…');
+api('adminStock', S.pw, id, v, 'set').then(function (r) { mark(applyStock(r), '保存しました'); }).catch(fail);
+}
+function saveP(data, okText) {
+return api('adminSaveProduct', S.pw, data).then(function (res) { S.admin = res; render(); toast(okText); }).catch(function (e) { fail(e); if (S.admin) render(); });
+}
+function openForm(p) {
+var isNew = !p;
+p = p || { name: '', price: null, staff: null, stock: 0, desc: 'カップアイス 80ml', image: '', color: COLORS[0], active: true };
+S.editing = p;
+var choices = IMAGE_CHOICES.slice();
+if (p.image && !IMAGES[p.image]) choices.push([p.image, 'いまの画像']);
+var colors = COLORS.indexOf(p.color) < 0 && /^#[0-9a-fA-F]{6}$/.test(p.color || '') ? [p.color].concat(COLORS) : COLORS;
+openModal('<h2 id="md-title">' + (isNew ? '商品を登録' : '商品を編集') + '</h2><form id="pform" novalidate>' +
+'<label class="lbl" for="f-name">商品名</label><input id="f-name" class="field" maxlength="40" value="' + esc(p.name) + '" autofocus>' +
+'<div class="two"><div><label class="lbl" for="f-price">定価（円）</label><input id="f-price" class="field" type="number" inputmode="numeric" min="0" placeholder="例）300" value="' + (num(p.price) !== null ? esc(p.price) : '') + '"></div>' +
+'<div><label class="lbl" for="f-staff">従業員価格（円）</label><input id="f-staff" class="field" type="number" inputmode="numeric" min="0" placeholder="例）250" value="' + (num(p.staff) !== null ? esc(p.staff) : '') + '"></div></div>' +
+'<p class="hint small">どちらも 1この 値段です。定価を 入れると、注文ページに 値段と合計金額が出ます（空なら 出ません）。従業員価格を 入れると、注文ページで「一般」か「従業員」かを えらんでもらい、従業員は その値段で 合計します。</p>' +
+'<div class="two"><div><label class="lbl" for="f-stock">在庫数</label><input id="f-stock" class="field" type="number" inputmode="numeric" min="0" value="' + esc(p.stock) + '"></div></div>' +
+'<label class="lbl" for="f-desc">説明</label><input id="f-desc" class="field" maxlength="80" placeholder="例）カップアイス 80ml" value="' + esc(p.desc) + '">' +
+'<fieldset><legend class="lbl">写真</legend><div class="opts">' + choices.map(function (c) {
+return '<label class="opt"><input type="radio" name="f-image" value="' + esc(c[0]) + '"' + ((p.image || '') === c[0] ? ' checked' : '') + '>' + pic({ image: c[0], color: p.color }, 40) + '<span>' + esc(c[1]) + '</span></label>';
+}).join('') + '</div></fieldset>' +
+'<fieldset><legend class="lbl">色（カードの色・写真がないときの アイコンの色）</legend><div class="sws">' + colors.map(function (c) {
+return '<label class="sw" style="--c:' + c + '"><input type="radio" name="f-color" value="' + c + '"' + (p.color === c ? ' checked' : '') + ' aria-label="色 ' + c + '"><span></span></label>';
+}).join('') + '</div></fieldset>' +
+'<label class="check"><input type="checkbox" id="f-active"' + (p.active ? ' checked' : '') + '>注文ページに出す（販売中）</label>' +
+'<p class="err" id="f-err" role="alert" hidden></p>' +
+'<div class="row">' + (isNew ? '' : '<button type="button" class="btn danger" data-act="del">削除</button>') +
+'<button type="button" class="btn" data-act="close">やめる</button><button type="submit" class="btn primary">' + (isNew ? '登録する' : '保存する') + '</button></div></form>');
+}
+function formErr(text) { var e = $('#f-err'); if (e) { e.hidden = false; e.textContent = text; } }
+function saveProduct() {
+var p = S.editing, isNew = !p.id, picked = function (n) { var r = document.querySelector('input[name=' + n + ']:checked'); return r ? r.value : null; };
+var data = {
+name: $('#f-name').value.trim(), price: $('#f-price').value.trim(), staff: $('#f-staff').value.trim(), desc: $('#f-desc').value.trim(),
+image: picked('f-image') || '', color: picked('f-color') || p.color, active: $('#f-active').checked
+};
+var stock = $('#f-stock').value.trim();
+if (isNew || Number(stock) !== p.stock) data.stock = stock;
+if (!data.name) return formErr('商品名を 入れてください。');
+if (data.price !== '' && !(Number(data.price) >= 0)) return formErr('定価は 0 以上の数字で 入れてください。');
+if (data.staff !== '' && !(Number(data.staff) >= 0)) return formErr('従業員価格は 0 以上の数字で 入れてください。');
+if (data.stock !== undefined && !(stock !== '' && Number(stock) >= 0)) return formErr('在庫数は 0 以上の数字で 入れてください。');
+if (!isNew) data.id = p.id;
+var btn = $('#pform [type=submit]'); btn.disabled = true; btn.textContent = '保存中…';
+api('adminSaveProduct', S.pw, data).then(function (res) {
+S.admin = res; closeModal(); render(); toast(isNew ? '登録しました' : '保存しました');
+}).catch(function (e) { btn.disabled = false; btn.textContent = isNew ? '登録する' : '保存する'; formErr(msg(e)); });
+}
+function deleteProduct(b) {
+if (b.getAttribute('data-sure') !== '1') { b.setAttribute('data-sure', '1'); b.textContent = '本当に削除する'; return; }
+b.disabled = true;
+api('adminDeleteProduct', S.pw, S.editing.id).then(function (res) {
+S.admin = res; closeModal(); render(); toast('削除しました');
+}).catch(function (e) { b.disabled = false; formErr(msg(e)); });
+}
+function sampleOrder(pickup) {
+var m = S.admin.menu, take = pickup === 'お持ち帰り', c = m.coupon, count = 0, sub = 0, priced = false;
+var lines = (m.products.length ? m.products.slice(0, 2) : [{ name: 'アイス', price: 300 }]).map(function (p, i) {
+var u = num(p.staff) !== null ? num(p.staff) : num(p.price), q = i ? 1 : 2;
+count += q; if (u !== null) { sub += u * q; priced = true; }
+return { name: p.name, qty: q, image: p.image, color: p.color, price: u };
+});
+var off = c && priced && sub >= (c.min || 0) ? Math.min(sub, c.yen || Math.floor(sub * c.rate / 100)) : 0;
+return { no: '12', name: 'はなこ', kind: X.hasStaff(m) ? '従業員' : '', lines: lines, count: count, sub: priced ? sub : null, off: off, coupon: off ? X.cpLabel(c) : '', total: priced ? sub - off : null,
+pay: '現金', pickup: pickup, place: ((take ? m.takes : m.places) || [])[0] || '', box: take ? '必要' : '―', line: 'sent' };
+}
+function lineHtml() {
+var as = S.lineAs === 'すぐ食べる' ? 'すぐ食べる' : 'お持ち帰り', take = as === 'お持ち帰り', o = sampleOrder(as), t = S.admin.tx;
+var ed = function (k) { return edit(k, esc(lineWord_(t, k)).replace(/\n/g, '<br>')); };
+var val = { 'line.pickup': NAMES[o.pickup], 'line.box': NAMES[o.box], 'line.pay': NAMES[o.pay] };
+return '<div class="panel-head"><h2>LINEに とどく 文</h2></div><p class="hint">かえたい 文を おしてね。</p>' +
+pills('data-as', [['お持ち帰り', '「' + nameOf('お持ち帰り') + '」の 人'], ['すぐ食べる', '「' + nameOf('すぐ食べる') + '」の 人']], as) +
+'<div class="lineprev-chat lp"><p class="lineprev-who">とーまくんのアイス屋さん</p><div class="lineprev-bubble">' +
+'<p class="lp-top">' + ed('line.top') + '</p>' +
+lineRows_(o, t).map(function (r) {
+return '<p' + (r.head ? '' : ' class="lp-off"') + '>【' + ed(r.k) + '】' + (val[r.k] ? ed(val[r.k]) : esc(r.v)) + '</p>' + r.more.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('');
+}).join('') +
+'<p class="lp-end">' + ed(lineEndKey_(t, take)) + '</p></div></div>' +
+(take && t['line.end2'] === undefined ? '<p class="lp-more"><button type="button" class="boxlink" data-tx="line.end2">この 人たちだけ おわりの 文を かえる</button></p>' : '') +
+fold('conn', 'LINEとの つながり', connHtml());
+}
+function connHtml() {
+var l = S.admin.line || {};
+var mark = function (ok) { return ok ? '<b class="ok">✓ 入っています</b>' : '<b class="ng">まだ</b>'; };
+var urlBox = function (id, label, value, rows) {
+return '<label class="lbl" for="' + id + '">' + label + '</label><textarea id="' + id + '" class="field urlbox" rows="' + rows + '" readonly>' + esc(value) + '</textarea>' +
+'<div class="row"><button type="button" class="btn small" data-act="copy" data-target="' + id + '">コピーする</button></div>';
+};
+return '<p class="hint">リッチメニューから 注文した お客さんの トークに、上の 文が 自動で とどきます。1回の 注文で 1通 つかいます。</p>' +
+'<dl class="sum">' +
+'<div><dt>Messaging API（送る）</dt><dd>' + mark(l.msg) + '</dd></div>' +
+'<div><dt>LINEログイン（だれの注文か）</dt><dd>' + mark(l.login) + '</dd></div>' +
+'</dl>' +
+(l.last ? '<p class="hint small">さいごの ようす　' + esc(l.last.time) + '　' + esc(l.last.text) + '</p>' : '') +
+'<div class="row"><button type="button" class="btn" data-act="line-check">つながりを 確かめる</button></div>' +
+'<p class="hint" id="line-check" aria-live="polite"></p>' +
+'<p class="hint small">IDと シークレットは この ページには 出ません（入れなおす ときは、スプレッドシートの メニュー「アイス屋さん」→「LINEの設定」）。</p>' +
+urlBox('line-cb', 'LINE Developers の「コールバックURL」（この 2行）', l.callbackWrap + (l.callback ? '\n' + l.callback : ''), 3) +
+(l.menuUrlWrap
+? urlBox('line-url-wrap', 'リッチメニュー「アイス注文」に 入れる リンク（入口ページ用・帯なし）', l.menuUrlWrap, 4) +
+(l.menuUrl ? urlBox('line-url', 'いままでの リンク（Googleの 帯が 出ます）', l.menuUrl, 4) : '')
+: '<p class="lbl">リッチメニュー「アイス注文」に 入れる リンク</p><p class="hint">スプレッドシートの「LINEの設定」で LINEログインの IDを 入れると、ここに 出ます。</p>');
+}
+function copyText(id) {
+var el = document.getElementById(id); if (!el) return;
+var ok = function () { toast('コピーしました'); };
+var ask = function () { toast('文字を えらんだので、コピーしてください'); };
+el.focus(); el.select();
+try { el.setSelectionRange(0, el.value.length); } catch (e) { /* なくてもOK */ }
+var done = false;
+try { done = document.execCommand('copy'); } catch (e) { done = false; }
+if (done) ok();
+else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(el.value).then(ok, ask);
+else ask();
+}
+function lineCheck(b) {
+b.disabled = true;
+api('adminLineCheck', S.pw).then(function (r) {
+b.disabled = false;
+var p = $('#line-check'); if (!p) return;
+var n = r.used === undefined ? '' : '　今月 ' + r.used + '通 送りました' + (r.limit ? '（' + r.limit + '通まで）' : r.limit === null ? '（上限なし）' : '');
+p.className = r.ok ? 'hint ok' : 'err';
+p.textContent = r.msg + n;
+}).catch(function (e) { b.disabled = false; fail(e); });
+}
+
+var WHEN = {
+form: [['err.kind', '「ご注文のかた」を えらんで いない とき'], ['err.items', 'アイスを えらんで いない とき'], ['err.pickup', '受け取りかたを えらんで いない とき'], ['err.take', '受け取る場所を えらんで いない とき'],
+['err.box', 'レンタルボックスを えらんで いない とき'], ['err.place', '食べる場所を えらんで いない とき'], ['err.pay', 'お支払い方法を えらんで いない とき'], ['err.name', 'お名前が 空の とき'], ['err.coupon', 'クーポン番号が 空の とき'],
+['bar.none', 'まだ なにも えらんで いない とき（下の 帯）'], ['bar.tbd', '値段の ない アイスが ある とき（下の 帯）'], ['bar.off', 'クーポンを つかった とき（下の 帯）'], ['items.none', '売る アイスが ない とき'], ['card.out', '売り切れの とき'], ['sl.low', 'のこりが 3こまでの とき（スライド）'],
+['cp.tip', 'クーポンまで あと 少しの とき'], ['cp.tip2', 'クーポンが つかえる とき'], ['cp.used', 'クーポンが つかえた とき（ボタン）'], ['cp.ok', 'クーポンが つかえた とき'], ['cp.ok2', 'クーポンが つかえて、金額が まだ たりない とき'],
+['sl.done', 'スライドで アイスを えらんだ とき'], ['sl.again', 'スライドで もう 1回 えらんだ とき'], ['name.wait', 'LINEの お名前を まって いる とき'], ['name.ng', 'LINEと つながらなかった とき'],
+['bx.h', '「どんな箱か 見てみる」の まど（見出し）'], ['bx.text', '「どんな箱か 見てみる」の まど（箱の 説明が 空の とき）'], ['bx.note', '「どんな箱か 見てみる」の まど（下の 字）'], ['bx.tag', '「どんな箱か 見てみる」の まど（写真の ふだ）'], ['bx.close', '「どんな箱か 見てみる」の まど（ボタン）']],
+check: [['cf.tip', 'クーポンまで あと 少しの とき'], ['sum.sub', 'クーポンを つかった とき'], ['sum.cp', 'クーポンを つかった とき'], ['sum.place', '「すぐ食べる」の とき'], ['sum.mixed', '値段の ない アイスが ある とき']],
+done: [['done.ng', 'LINEに 送れなかった とき']],
+sign: [['talk.hi', 'LINEから 来た 人に'], ['talk.low', 'のこりが 3こまでの とき'], ['talk.out', '売り切れの とき'], ['talk.pc', 'パソコンの 人に'], ['talk.xmas', '12月1日〜25日'], ['talk.sent', '注文の あと（LINEの 人に）'], ['talk.done', '注文の あと'], ['talk.close', 'お休み中']]
+};
+var CP_ONLY = /^(cp\.|bar\.off|cf\.tip|sum\.(sub|cp)|err\.coupon)/;
+var CAN_HIDE = /\.en$|\.hint\d?$|^(kind\.(all2|staff2)|pickup\.(take2|eat2)|box\.(yes2|no2)|name\.line2|cp\.(tag2|tip2?)|s[lbt]\.kick|sl\.low|s[bt]\.text|bx\.(tag|text|note)|cf\.(tip|line)|sum\.mixed|done\.(line|note)|close\.text|sign\.(xmas|top)|talk\.(hi|out|low|pc2?|xmas)|line\..+)$/;
+var ONE_LINE = /^(name\.ph|cp\.ph|sign\.|talk\.|err\.|sl\.(done|again))/;
+function textHtml() {
+if (!SCRS.some(function (t) { return t[0] === S.scr; })) S.scr = 'form';
+return '<div class="panel-head"><h2>画面の文</h2></div><p class="hint">かえたい 文を おしてね。</p>' + pills('data-scr', SCRS, S.scr) +
+'<div class="txwrap"><div class="pv" id="pv"></div><div class="txside">' + (S.scr === 'sign' ? talkHtml() : '') + '<div id="pv-rows"></div></div></div>';
+}
+function edit(k, h) {
+return '<span class="tx' + (S.admin.tx[k] === undefined ? '' : ' mod') + (h ? '' : ' none') + '" data-tx="' + k + '" role="button" tabindex="0">' + (h || '（なし）') + '</span>';
+}
+function signHtml(m) {
+return '<div class="pv-sign"><p class="pv-xm">' + tx('sign.xmas') + '</p><p class="kicker">' + tx('sign.top') + '</p><p class="pv-name">' + tx('sign.name') + '</p>' +
+(m.coupon ? '<div class="cp-tag">' + X.cpTag(m.coupon) + '</div>' : '') + '</div>';
+}
+var KEEP = ['menu', 'pv', 'view', 'line', 'lineErr', 'netErr', 'booting', 'qty', 'kind', 'pickup', 'box', 'place', 'take', 'pay', 'name', 'coupon', 'cpIn'];
+function pvDraw() {
+var box = $('#pv'), was = {}, m = JSON.parse(JSON.stringify(S.admin.menu)), scr = S.scr, seen = {}; if (!box) return;
+KEEP.forEach(function (k) { was[k] = S[k]; });
+m.products = m.products.slice(0, 2); S.qty = {};
+if (m.products[0]) { m.products[0].stock = 8; S.qty[m.products[0].id] = 2; }
+if (m.products[1]) m.products[1].stock = 0;
+S.menu = m; S.pv = scr; S.view = 'form'; S.line = { key: '', name: 'はなこ' }; S.lineErr = S.netErr = S.name = S.place = S.cpIn = ''; S.booting = false; S.coupon = null;
+S.kind = '従業員'; S.pickup = 'お持ち帰り'; S.box = '必要'; S.take = (m.takes || [])[0] || ''; S.pay = '現金';
+X.edit(edit);
+try {
+var o = sampleOrder('お持ち帰り');
+box.innerHTML = scr === 'check' ? '<div class="pv-card">' + X.check(o, 0) + '</div>' : scr === 'done' ? X.done(o) : scr === 'close' ? X.closed() : scr === 'pc' ? X.pc(m) : scr === 'sign' ? signHtml(m) : X.form(m);
+if (scr === 'form') X.refresh();
+} finally {
+X.edit(null);
+KEEP.forEach(function (k) { S[k] = was[k]; });
+}
+$$('.step', box).forEach(function (el) { el.hidden = false; });
+$$('.rv', box).forEach(function (el) { el.classList.add('in', 'now'); });
+$$('button,a,input', box).forEach(function (el) { el.disabled = false; el.removeAttribute('href'); el.setAttribute('tabindex', '-1'); if (el.tagName === 'INPUT') el.readOnly = true; });
+$$('[id]', box).forEach(function (el) { el.removeAttribute('id'); });
+$$('[data-tx]', box).forEach(function (el) { seen[el.getAttribute('data-tx')] = 1; });
+$('#pv-rows').innerHTML = rowsHtml((WHEN[scr] || []).filter(function (r) { return !seen[r[0]] && (m.coupon || !CP_ONLY.test(r[0])); }), scr === 'sign' ? '自動で しゃべる ことば' : 'ほかの ときに 出る 文');
+}
+function rowsHtml(list, title) {
+return !list.length ? '' : '<h3 class="lbl">' + title + '</h3><div class="txrows">' + list.map(function (r) {
+var t = curText(r[0]);
+return '<button type="button" class="txrow' + (S.admin.tx[r[0]] === undefined ? '' : ' mod') + '" data-tx="' + r[0] + '"><small>' + esc(r[1]) + '</small><b>' + (t ? esc(t) : '（なし）') + '</b></button>';
+}).join('') + '</div>';
+}
+function talkHtml() {
+var items = S.admin.lines || [];
+return '<h3 class="lbl"><label for="lines-text">とーまくんの セリフ（1行に 1つ・いま ' + items.length + 'こ）</label></h3>' +
+'<textarea id="lines-text" class="field" rows="10" placeholder="例）&#10;いらっしゃいませ～！">' + esc(items.join('\n')) + '</textarea>' +
+'<div class="row"><button type="button" class="btn primary" data-act="save-lines">セリフを 保存する</button></div>';
+}
+function saveLines(b) {
+var list = $('#lines-text').value.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+b.disabled = true;
+api('adminSaveLines', S.pw, list).then(function (lines) {
+S.admin.lines = S.admin.menu.lines = lines; render(); toast('セリフを 保存しました（' + lines.length + 'こ）');
+}).catch(function (e) { b.disabled = false; fail(e); });
+}
+
+function firstText(k) { return k === 'line.end2' ? curText('line.end') : k === 'pc.info' ? X.pickInfo(S.admin.menu) : TX[k] !== undefined ? TX[k] : LINE_WORDS[k]; }
+function curText(k) { return typeof S.admin.tx[k] === 'string' ? S.admin.tx[k] : firstText(k); }
+function openText(k) {
+var t = curText(k), mod = S.admin.tx[k] !== undefined, auto = firstText(k).match(/\{[^{}]+\}/g), note = [], when = '';
+Object.keys(WHEN).forEach(function (s) { WHEN[s].forEach(function (r) { if (r[0] === k) when = r[1]; }); });
+if (k === 'line.end2') when = '「' + nameOf('お持ち帰り') + '」の 人に とどく、おわりの 文';
+if (LINE_WORDS[k] && TX[k]) note.push('注文の 画面と LINEの 文の 両方が かわります。');
+if (auto) note.push(auto.join('') + ' には、数字や 名前が 自動で 入ります。');
+if (CAN_HIDE.test(k)) note.push(/^line\.(?!top|end)/.test(k) ? '空に すると、この 行は とどきません。' : '空に すると、出なくなります。');
+S.txk = k;
+openModal('<h2 id="md-title">文を かえる</h2><form id="txform" novalidate>' + (when ? '<p class="hint">' + esc(when) + '</p>' : '') +
+'<textarea id="tx-in" class="field" rows="' + Math.min(9, Math.max(2, t.split('\n').length + Math.ceil(t.length / 20))) + '" maxlength="' + (k.indexOf('line.') === 0 ? 500 : 300) + '" aria-labelledby="md-title" autofocus>' + esc(t) + '</textarea>' +
+note.map(function (n) { return '<p class="hint small">' + esc(n) + '</p>'; }).join('') + '<p class="err" id="f-err" role="alert" hidden></p>' +
+'<div class="row"><button type="button" class="btn" data-act="close">やめる</button><button type="submit" class="btn primary">保存する</button></div>' +
+(mod ? '<div class="tx-was"><p><small>もとの 文</small>' + (esc(firstText(k)).replace(/\n/g, '<br>') || '（なし）') + '</p><button type="button" class="btn small" data-act="tx-first">もとの 文に もどす</button></div>' : '') + '</form>');
+var el = $('#tx-in'); try { el.setSelectionRange(t.length, t.length); } catch (e) { /* なくてもOK */ }
+}
+function saveText(v) {
+var k = S.txk, d = {};
+if (v !== null) {
+v = v.replace(/\r\n?/g, '\n').replace(/[ \u3000]+$/gm, '').trim();
+if (ONE_LINE.test(k)) v = v.replace(/\s*\n\s*/g, ' ');
+if (!v && !CAN_HIDE.test(k)) { formErr('この 文は、空には できません。'); return; }
+if (v === firstText(k)) v = null;
+}
+if (v === null && S.admin.tx[k] === undefined) { closeModal(); return; }
+d[k] = v;
+$$('#txform button').forEach(function (b) { b.disabled = true; });
+api('adminSaveTexts', S.pw, d).then(function (all) {
+S.admin.tx = all; keep(); closeModal();
+if (S.tab === 'text' && $('#pv')) { X.fontMore(all); pvDraw(); } else render();
+$$('[data-tx="' + k + '"]').forEach(function (el) { replay(el, 'tx-now'); });
+toast(v === null ? 'もとの 文に もどしました' : '保存しました');
+}).catch(function (e) { $$('#txform button').forEach(function (b) { b.disabled = false; }); formErr(msg(e)); });
+}
+
+function setHtml() {
+var u = realSheet();
+return '<div class="panel-head"><h2>設定</h2></div><div class="sets">' + ['place', 'box', 'cp', 'oa', 'pw'].map(setCard).join('') + '</div>' +
+fold('sheet', 'スプレッドシート（うら側の 記録）', '<p class="hint">見なくても、お店の ことは この ページで ぜんぶ できます。</p><div class="links">' +
+(BOOT.demo ? linkBtn('sheet', 'スプレッドシートの 見本', '', '') : '') +
+(u ? '<a class="btn small" href="' + esc(u) + '" target="_blank" rel="noopener">' + (BOOT.demo ? '本物の ' : '') + 'スプレッドシートを開く</a>' : '') + '</div>' +
+(u ? '<p class="sheet-url">スプレッドシートの URL：<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(u) + '</a></p>' : ''));
+}
+function realSheet() { return String((BOOT.demo ? BOOT.realSheet : S.admin && S.admin.sheetUrl) || ''); }
+function setCard(k) {
+var s = S.admin.settings, oa = S.admin.lineOa || {}, btn = '保存する';
+var area = function (id, label, v, rows) { return '<label class="lbl" for="' + id + '">' + label + '</label><textarea id="' + id + '" class="field low" rows="' + rows + '">' + esc(v) + '</textarea>'; };
+var line = function (id, label, v, more) { return '<label class="lbl" for="' + id + '">' + label + '</label><input id="' + id + '" class="field" type="text" autocomplete="off" value="' + esc(v) + '" ' + (more || '') + '>'; };
+var title, body;
+if (k === 'place') {
+title = '場所（1行に 1つ）';
+body = area('s-places', '「' + esc(nameOf('すぐ食べる')) + '」の 人に とどける 場所', s.places.join('\n'), 3) + area('s-takes', '「' + esc(nameOf('お持ち帰り')) + '」の 人に わたす 場所', s.takes.join('\n'), 3) +
+'<p class="hint small">空に すると、場所は ききません。</p>';
+} else if (k === 'box') {
+title = 'レンタルボックス'; body = area('s-box', '箱の 説明', s.boxNote, 4);
+} else if (k === 'cp') {
+title = 'クーポン';
+body = cpNowHtml() + line('s-code', 'クーポン番号（空なら クーポンなし）', s.cpCode, 'maxlength="60" autocapitalize="characters" spellcheck="false"') +
+'<div class="two"><div>' + line('s-off', '割引', s.cpOff, 'inputmode="decimal"') + '</div><div><label class="lbl" for="s-unit">% か 円</label><select id="s-unit" class="field">' +
+['%', '円'].map(function (u) { return '<option' + (s.cpUnit === u ? ' selected' : '') + '>' + u + '</option>'; }).join('') + '</select></div>' +
+'<div>' + line('s-min', 'いくら以上（円）', s.cpMin, 'inputmode="numeric" placeholder="いくらでも"') + '</div><div><label class="lbl" for="s-until">いつまで</label><input id="s-until" class="field" type="date" value="' + esc(s.cpUntil) + '"></div></div>' +
+line('s-title', '見出し', s.cpTitle, 'maxlength="20" placeholder="クーポン"') + '<p class="hint small">「いくら以上」と「いつまで」は、空でも だいじょうぶです。</p>';
+} else if (k === 'oa') {
+title = 'LINE公式アカウント';
+body = '<p class="hint">パソコンで ひらいた 人に 出す、LINEの ボタンと QRコードの 行き先です。</p>' + (oa.bad ? '<p class="err">書きかたが ちがうようです（https://lin.ee/… か @から はじまる ID）。</p>' : '') +
+line('s-oa', '友だち追加の URL', s.lineUrl, 'autocapitalize="off" spellcheck="false" placeholder="https://lin.ee/…"');
+} else {
+title = '管理ページの パスワード'; btn = 'かえる';
+body = line('s-pw', '新しい パスワード（半角の 数字か 英字 4〜30文字）', '', 'maxlength="30" autocapitalize="off" spellcheck="false" autocomplete="new-password"');
+}
+return '<form class="panel set" data-set="' + k + '" novalidate><h2>' + title + '</h2>' + body + '<p class="err" role="alert" hidden data-err></p><button type="submit" class="btn primary wide">' + btn + '</button></form>';
+}
+function cpNowHtml() {
+var c = S.admin.coupon; if (!c) return '';
+return '<div class="cp-admin' + (c.on ? '' : ' off') + '">' + icon('gift') + '<p><b>いま</b>' +
+(c.on ? '番号「' + esc(c.codes.join('、')) + '」で ' + esc(c.label) + (c.min ? '（' + c.min.toLocaleString('ja-JP') + '円以上）' : '') + (c.until ? '・' + esc(c.until) + 'まで' : '')
+: !c.codes.length ? 'クーポンは ありません' : c.expired ? '期限（' + esc(c.until) + '）が すぎたので 止まっています' : '割引が 空なので 止まっています') + '</p></div>';
+}
+function saveSet(f) {
+var k = f.getAttribute('data-set'), v = function (id) { return $('#' + id, f).value; }, btn = $('[type=submit]', f), er = $('[data-err]', f), d;
+if (k === 'place') d = { places: v('s-places').split('\n'), takes: v('s-takes').split('\n') };
+else if (k === 'box') d = { boxNote: v('s-box') };
+else if (k === 'cp') d = { cpCode: v('s-code'), cpOff: v('s-off'), cpUnit: v('s-unit'), cpMin: v('s-min'), cpUntil: v('s-until'), cpTitle: v('s-title') };
+else if (k === 'oa') d = { lineUrl: v('s-oa') };
+else {
+d = { pw: v('s-pw').trim() };
+if (/^[\x21-\x7e]{4,30}$/.test(d.pw) && btn.getAttribute('data-sure') !== d.pw) { btn.setAttribute('data-sure', d.pw); btn.textContent = '「' + d.pw + '」に かえる（もう 1回 おす）'; er.hidden = true; return; }
+}
+btn.disabled = true; er.hidden = true;
+api('adminSaveSettings', S.pw, d).then(function (res) {
+if (d.pw) { S.pw = d.pw; store(PW_KEY, d.pw); BOOT.numPw = /^[0-9]+$/.test(d.pw); }
+S.admin = res; keep(); f.outerHTML = setCard(k); toast(d.pw ? 'パスワードを かえました' : '保存しました');
+}).catch(function (e) { btn.disabled = false; er.hidden = false; er.textContent = msg(e); });
+}
+
+function click(e) {
+var t = e.target.closest('[data-tx]');
+if (t) { e.preventDefault(); openText(t.getAttribute('data-tx')); return; }
+if (e.target.closest('.pv')) { e.preventDefault(); return; }
+var sm = e.target.closest('summary');
+if (sm) { folds[sm.parentNode.getAttribute('data-fold')] = !sm.parentNode.open; return; }
+var b = e.target.closest('button');
+if (b && !b.disabled) act(b, b.getAttribute('data-act'));
+}
+function act(b, a) {
+var at = function (k) { return b.getAttribute(k); }, no = at('data-no');
+if (at('data-tab')) { S.tab = at('data-tab'); render(); return; }
+if (at('data-scr')) { S.scr = at('data-scr'); render(); return; }
+if (at('data-as')) { S.lineAs = at('data-as'); render(); return; }
+var again = function (e) { b.disabled = false; fail(e); };
+var row = b.closest('.arow'), id = row ? row.getAttribute('data-id') : null, p = id ? findP(S.admin.products, id) : null;
+if (a === 'sinc' || a === 'sdec') bumpStock(id, a === 'sinc' ? 1 : -1, row);
+else if (a === 'active' && p) { b.disabled = true; saveP({ id: id, active: !p.active }, p.active ? '「' + p.name + '」を 休止にしました' : '「' + p.name + '」を 販売中にしました'); }
+else if (a === 'edit' && p) openForm(p);
+else if (a === 'new') openForm(null);
+else if (a === 'del') deleteProduct(b);
+else if (a === 'open') {
+b.disabled = true;
+api('adminSetOpen', S.pw, !S.admin.open).then(function (r) { S.admin.open = r.open; keep(); $('.toolbar').outerHTML = barHtml(); toast(r.open ? '注文の受付を はじめました' : '注文の受付を 止めました'); }).catch(again);
+} else if (a === 'ostatus') {
+b.disabled = true;
+api('adminOrderStatus', S.pw, no, at('aria-pressed') === 'true' ? '未対応' : '済').then(function (r) {
+S.admin.orders.forEach(function (o) { if (String(o.no) === String(r.no)) o.status = r.status; }); render();
+}).catch(again);
+} else if (a === 'reload') {
+b.disabled = true;
+api('adminData', S.pw).then(function (res) { S.admin = res; render(); toast('最新にしました'); }).catch(again);
+} else if (a === 'more') {
+b.disabled = true;
+api('adminOrders', S.pw, S.admin.orders.length).then(function (r) {
+var have = S.admin.orders.map(function (o) { return o.no; });
+S.admin.orders = S.admin.orders.concat(r.orders.filter(function (o) { return have.indexOf(o.no) < 0; })); S.admin.more = r.more; render();
+}).catch(again);
+} else if (a === 'ocut') openCut(no);
+else if (a === 'ocut-go') sent(b, api('adminOrderCancel', S.pw, no, $('#cut-back').checked), 'No.' + no + ' を 取り消しました');
+else if (a === 'oback') sent(b, api('adminOrderBack', S.pw, no), 'No.' + no + ' を もとに もどしました');
+else if (a === 'odel') {
+if (at('data-sure') !== '1') { b.setAttribute('data-sure', '1'); b.textContent = '本当に 消す'; return; }
+sent(b, api('adminOrderDelete', S.pw, no), 'No.' + no + ' を 消しました');
+} else if (a === 'save-lines') saveLines(b);
+else if (a === 'tx-first') saveText(null);
+else if (a === 'line-check') lineCheck(b);
+else if (a === 'copy') copyText(at('data-target'));
+else if (a === 'demo-go' && window.DEMO_GO) window.DEMO_GO(at('data-go'));
+}
+function change(el) { if (el.classList.contains('snum')) setStock(el); }
+function submit(f) {
+if (f.id === 'login-form') login($('#pw').value.trim());
+else if (f.id === 'pform') saveProduct();
+else if (f.id === 'txform') saveText($('#tx-in').value);
+else if (f.hasAttribute('data-set')) saveSet(f);
+}
+return { lines: LINES, render: render, login: login, click: click, act: act, change: change, submit: submit };
+};
