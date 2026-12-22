@@ -640,7 +640,7 @@ textarea.field{min-height:180px;line-height:1.7;resize:vertical}
 </style>
 </head>
 <body>
-<script>window.API_URL="https://script.google.com/macros/s/AKfycbyFYU7Ipoj5l4bOzNeyQXhLnS_QcKtjGWOd7ryCpyZPfOC_9Lubv0krzc_HIluvXL2C/exec";window.BOOT=(function(){var a=/(^|[?&])page=admin(&|$)/.test(location.search);if(a)document.title='管理ページ｜とーまくんのアイス屋さん';return{mode:a?'admin':'order',url:"https://tsutomu2.github.io/toma-ice/"};})();window.MENU0={"t": 1797948698292, "menu": {"products": [{"id": "1", "name": "ごきげんバニラ", "price": 300, "staff": 250, "stock": 6, "desc": "カップアイス 80ml", "image": "バニラ", "color": "#98CFE6"}, {"id": "2", "name": "にっこりイチゴ", "price": 300, "staff": 250, "stock": 7, "desc": "カップアイス 80ml", "image": "イチゴ", "color": "#CE7492"}, {"id": "3", "name": "ほっこり抹茶", "price": 300, "staff": 250, "stock": 6, "desc": "カップアイス 80ml", "image": "抹茶", "color": "#75893F"}], "open": true, "places": ["本社", "とーまくんのアイス屋さん（津山）"], "takes": ["本社", "とーまくんのアイス屋さん（津山）"], "pays": ["現金", "キャッシュレス"], "lines": ["いらっしゃいませ～！ とーまくんの アイス屋さんだよ～", "ひんやり おいしい カップアイス、あるよ～", "きょうは どの味に する？ まよっちゃうよね～", "ごきげんバニラで、ごきげんに なろうよ～", "にっこりイチゴを 食べたら、にっこり しちゃうよ～", "ほっこり抹茶で、ほっこり ひと休み だよ～", "すぐ食べるなら、本社か とーまくんのアイス屋さん（津山）に とどけるよ～", "お持ち帰りなら、発泡スチロールの 箱も かせるよ～", "ぼくを おすと、つぎの おはなしを するよ～", "初本課長に買ってもらって！"], "boxNote": "お持ち帰り用に、発泡スチロールの保冷ボックスを お貸しします。\n大きさ：たて 約27cm × よこ 約20cm × 高さ 約14cm", "lineUrl": "https://lin.ee/z83feBw", "coupon": {"title": "クリスマスプレゼント", "rate": 10, "yen": 0, "min": 500, "until": "", "num": true}}};</script>
+<script>window.API_URL="https://script.google.com/macros/s/AKfycbyFYU7Ipoj5l4bOzNeyQXhLnS_QcKtjGWOd7ryCpyZPfOC_9Lubv0krzc_HIluvXL2C/exec";window.BOOT=(function(){var a=/(^|[?&])page=admin(&|$)/.test(location.search);if(a)document.title='管理ページ｜とーまくんのアイス屋さん';return{mode:a?'admin':'order',url:"https://tsutomu2.github.io/toma-ice/"};})();window.MENU0={"t": 1797954536359, "menu": {"products": [{"id": "1", "name": "ごきげんバニラ", "price": 300, "staff": 250, "stock": 4, "desc": "カップアイス 80ml", "image": "バニラ", "color": "#98CFE6"}, {"id": "2", "name": "にっこりイチゴ", "price": 300, "staff": 250, "stock": 6, "desc": "カップアイス 80ml", "image": "イチゴ", "color": "#CE7492"}, {"id": "3", "name": "ほっこり抹茶", "price": 300, "staff": 250, "stock": 6, "desc": "カップアイス 80ml", "image": "抹茶", "color": "#75893F"}], "open": true, "places": ["本社", "とーまくんのアイス屋さん（津山）"], "takes": ["本社", "とーまくんのアイス屋さん（津山）"], "pays": ["現金", "キャッシュレス"], "lines": ["いらっしゃいませ～！ とーまくんの アイス屋さんだよ～", "ひんやり おいしい カップアイス、あるよ～", "きょうは どの味に する？ まよっちゃうよね～", "ごきげんバニラで、ごきげんに なろうよ～", "にっこりイチゴを 食べたら、にっこり しちゃうよ～", "ほっこり抹茶で、ほっこり ひと休み だよ～", "すぐ食べるなら、本社か とーまくんのアイス屋さん（津山）に とどけるよ～", "お持ち帰りなら、発泡スチロールの 箱も かせるよ～", "ぼくを おすと、つぎの おはなしを するよ～", "初本課長に買ってもらって！"], "boxNote": "お持ち帰り用に、発泡スチロールの保冷ボックスを お貸しします。\n大きさ：たて 約27cm × よこ 約20cm × 高さ 約14cm", "lineUrl": "https://lin.ee/z83feBw", "coupon": {"title": "クリスマスプレゼント", "rate": 10, "yen": 0, "min": 500, "until": "", "num": true}}};</script>
 <script>
 (function () {
 if (!window.API_URL || !window.fetch || !window.Promise || (window.google && google.script)) return;
@@ -2054,11 +2054,14 @@ var payload = {
 token: S.token,
 items: linesNow().map(function (l) { return { id: l.p.id, name: l.p.name, qty: l.qty }; }),
 pickup: S.pickup, box: S.pickup === 'お持ち帰り' ? S.box : '', place: placeNow(),
-pay: S.pay, name: getName(), kind: hasStaff(S.menu) ? S.kind : '', line: S.line ? S.line.key : '',
+pay: S.pay, name: getName(), kind: hasStaff(S.menu) ? S.kind : '', line: '', lineErr: '',
 coupon: S.coupon ? S.coupon.code : ''
 };
 var late = S.booting && window.BOOT_REQ ? Promise.race([window.BOOT_REQ.then(function () {}, function () {}), new Promise(function (r) { setTimeout(r, 12000); })]) : Promise.resolve();
-late.then(function () { if (S.line) payload.line = S.line.key; return api('placeOrder', payload); }).then(function (res) {
+late.then(function () {
+payload.line = S.line ? S.line.key : ''; payload.lineErr = S.line ? '' : S.lineErr;
+return api('placeOrder', payload);
+}).then(function (res) {
 S.busy = false;
 if (res && res.menu) { S.menu = res.menu; S.stale = false; menuSave(res.menu); }
 if (!res || !res.ok) {
