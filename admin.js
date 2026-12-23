@@ -398,12 +398,13 @@ form: [['err.kind', '「ご注文のかた」を えらんで いない とき']
 ['cp.tip', 'クーポンまで あと 少しの とき'], ['cp.tip2', 'クーポンが つかえる とき'], ['cp.used', 'クーポンが つかえた とき（ボタン）'], ['cp.ok', 'クーポンが つかえた とき'], ['cp.ok2', 'クーポンが つかえて、金額が まだ たりない とき'],
 ['sl.done', 'スライドで アイスを えらんだ とき'], ['sl.again', 'スライドで もう 1回 えらんだ とき'], ['name.wait', 'LINEの お名前を まって いる とき'], ['name.ng', 'LINEと つながらなかった とき'], ['name.next', 'お店の 返事が 止まって いる とき（LINEから 来た 人に）'],
 ['bx.h', '「どんな箱か 見てみる」の まど（見出し）'], ['bx.text', '「どんな箱か 見てみる」の まど（箱の 説明が 空の とき）'], ['bx.note', '「どんな箱か 見てみる」の まど（下の 字）'], ['bx.tag', '「どんな箱か 見てみる」の まど（写真の ふだ）'], ['bx.close', '「どんな箱か 見てみる」の まど（ボタン）']],
-check: [['cf.tip', 'クーポンまで あと 少しの とき'], ['sum.sub', 'クーポンを つかった とき'], ['sum.cp', 'クーポンを つかった とき'], ['sum.place', '「すぐ食べる」の とき'], ['sum.mixed', '値段の ない アイスが ある とき']],
+check: [['cf.tip', 'クーポンまで あと 少しの とき'], ['sum.sub', 'クーポンを つかった とき'], ['sum.cp', 'クーポンを つかった とき'], ['sum.place', '「すぐ食べる」の とき'], ['sum.mixed', '値段の ない アイスが ある とき'],
+['go.send', '注文を 送って いる とき（バーの まど）'], ['go.see', '「注文内容を確認」を おして、在庫を たしかめて いる とき（バーの まど）'], ['go.wait', 'バーの 下'], ['go.soon', 'バーの 下（もう すこしの とき）'], ['go.long', 'バーの 下（いつもより おそい とき）']],
 done: [['done.ng', 'LINEに 送れなかった とき'], ['done.day', 'お届け日を えらんで もらった とき'], ['done.note', 'お届け日を きかない とき']],
 sign: [['talk.hi', 'LINEから 来た 人に'], ['talk.low', 'のこりが 3こまでの とき'], ['talk.out', '売り切れの とき'], ['talk.pc', 'パソコンの 人に'], ['talk.xmas', '12月1日〜25日'], ['talk.sent', '注文の あと（LINEの 人に）'], ['talk.day', '注文の あと（お届け日を えらんだ 人に）'], ['talk.done', '注文の あと'], ['talk.close', 'お休み中']]
 };
 var CP_ONLY = /^(cp\.|bar\.off|cf\.tip|sum\.(sub|cp)|err\.coupon)/;
-var CAN_HIDE = /\.en$|\.hint\d?$|^(kind\.(all2|staff2)|pickup\.(take2|eat2)|box\.(yes2|no2)|name\.line2|cp\.(tag2|tip2?)|s[lbt]\.kick|sl\.low|s[bt]\.text|bx\.(tag|text|note)|cf\.(tip|line)|sum\.mixed|done\.(line|day|note)|close\.text|sign\.(xmas|top)|talk\.(hi|out|low|pc2?|xmas)|line\..+)$/;
+var CAN_HIDE = /\.en$|\.hint\d?$|^(kind\.(all2|staff2)|pickup\.(take2|eat2)|box\.(yes2|no2)|name\.line2|cp\.(tag2|tip2?)|s[lbt]\.kick|sl\.low|s[bt]\.text|bx\.(tag|text|note)|cf\.(tip|line)|go\.(wait|soon|long)|sum\.mixed|done\.(line|day|note)|close\.text|sign\.(xmas|top)|talk\.(hi|out|low|pc2?|xmas)|line\..+)$/;
 var ONE_LINE = /^(name\.ph|cp\.ph|sign\.|talk\.|err\.|sl\.(done|again))/;
 function textHtml() {
 if (!SCRS.some(function (t) { return t[0] === S.scr; })) S.scr = 'form';
