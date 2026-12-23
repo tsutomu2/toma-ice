@@ -610,7 +610,7 @@ h2+.err{margin:10px 0 8px}
 </style>
 </head>
 <body>
-<script>window.API_URL="https://script.google.com/macros/s/AKfycbyFYU7Ipoj5l4bOzNeyQXhLnS_QcKtjGWOd7ryCpyZPfOC_9Lubv0krzc_HIluvXL2C/exec";window.BOOT=(function(){var a=/(^|[?&])page=admin(&|$)/.test(location.search);if(a)document.title='管理ページ｜とーまくんのアイス屋さん';return{mode:a?'admin':'order',url:"https://tsutomu2.github.io/toma-ice/"};})();window.ADMIN_URL="admin.js?v=493198a7";window.MENU0={"t": 1798009962935, "menu": {"products": [{"id": "1", "name": "ごきげんバニラ", "price": 300, "staff": 230, "stock": 15, "desc": "カップアイス 80ml", "image": "バニラ", "color": "#98CFE6"}, {"id": "2", "name": "にっこりイチゴ", "price": 300, "staff": 230, "stock": 25, "desc": "カップアイス 80ml", "image": "イチゴ", "color": "#CE7492"}, {"id": "3", "name": "ほっこり抹茶", "price": 300, "staff": 230, "stock": 23, "desc": "カップアイス 80ml", "image": "抹茶", "color": "#75893F"}], "open": true, "places": ["本社", "とーまくんのアイス屋さん（津山）"], "takes": ["本社", "とーまくんのアイス屋さん（津山）"], "days": ["2026-12-25", "2026-12-30"], "pays": ["現金", "キャッシュレス"], "lines": ["いらっしゃいませ～！ とーまくんの アイス屋さんだよ～", "ひんやり おいしい カップアイス、あるよ～", "きょうは どの味に する？ まよっちゃうよね～", "ごきげんバニラで、ごきげんに なろうよ～", "にっこりイチゴを 食べたら、にっこり しちゃうよ～", "ほっこり抹茶で、ほっこり ひと休み だよ～", "すぐ食べるなら、本社か とーまくんのアイス屋さん（津山）に とどけるよ～", "お持ち帰りなら、発泡スチロールの 箱も かせるよ～", "ぼくを おすと、つぎの おはなしを するよ～", "初本課長に買ってもらって！"], "boxNote": "お持ち帰り用に、発泡スチロールの保冷ボックスを お貸しします。\n大きさ：たて 約27cm × よこ 約20cm × 高さ 約14cm", "lineUrl": "https://lin.ee/z83feBw", "coupon": {"title": "クリスマスプレゼント", "rate": 10, "yen": 0, "min": 500, "until": "", "num": false}, "tx": {"kind.all": "通常価格"}}};</script>
+<script>window.API_URL="https://script.google.com/macros/s/AKfycbyFYU7Ipoj5l4bOzNeyQXhLnS_QcKtjGWOd7ryCpyZPfOC_9Lubv0krzc_HIluvXL2C/exec";window.BOOT=(function(){var a=/(^|[?&])page=admin(&|$)/.test(location.search);if(a)document.title='管理ページ｜とーまくんのアイス屋さん';return{mode:a?'admin':'order',url:"https://tsutomu2.github.io/toma-ice/"};})();window.ADMIN_URL="admin.js?v=493198a7";window.LIFF_ID="2013362137-eMeARtps";window.MENU0={"t": 1798010721847, "menu": {"products": [{"id": "1", "name": "ごきげんバニラ", "price": 300, "staff": 230, "stock": 9, "desc": "カップアイス 80ml", "image": "バニラ", "color": "#98CFE6"}, {"id": "2", "name": "にっこりイチゴ", "price": 300, "staff": 230, "stock": 18, "desc": "カップアイス 80ml", "image": "イチゴ", "color": "#CE7492"}, {"id": "3", "name": "ほっこり抹茶", "price": 300, "staff": 230, "stock": 19, "desc": "カップアイス 80ml", "image": "抹茶", "color": "#75893F"}], "open": true, "places": ["本社", "とーまくんのアイス屋さん（津山）"], "takes": ["本社", "とーまくんのアイス屋さん（津山）"], "days": ["2026-12-25", "2026-12-30"], "pays": ["現金", "キャッシュレス"], "lines": ["いらっしゃいませ～！ とーまくんの アイス屋さんだよ～", "ひんやり おいしい カップアイス、あるよ～", "きょうは どの味に する？ まよっちゃうよね～", "ごきげんバニラで、ごきげんに なろうよ～", "にっこりイチゴを 食べたら、にっこり しちゃうよ～", "ほっこり抹茶で、ほっこり ひと休み だよ～", "すぐ食べるなら、本社か とーまくんのアイス屋さん（津山）に とどけるよ～", "お持ち帰りなら、発泡スチロールの 箱も かせるよ～", "ぼくを おすと、つぎの おはなしを するよ～", "初本課長に買ってもらって！"], "boxNote": "お持ち帰り用に、発泡スチロールの保冷ボックスを お貸しします。\n大きさ：たて 約27cm × よこ 約20cm × 高さ 約14cm", "lineUrl": "https://lin.ee/z83feBw", "coupon": {"title": "クリスマスプレゼント", "rate": 10, "yen": 0, "min": 500, "until": "", "num": false}, "tx": {"kind.all": "通常価格"}}};</script>
 <script>
 (function () {
 if (!window.API_URL || !window.fetch || !window.Promise || (window.google && google.script)) return;
@@ -674,15 +674,22 @@ return new Promise(function (r) { setTimeout(r, 1200); }).then(function () { ret
 };
 var q = {};
 try {
-var ps = new URLSearchParams(location.search), hit = false;
-ps.forEach(function (v, k) { if (/^(page|code|state|error)$/.test(k)) q[k] = v.slice(0, 400); });
-['code', 'state', 'error', 'error_description', 'friendship_status_changed', 'wrap'].forEach(function (k) { if (ps.has(k)) { ps.delete(k); hit = true; } });
+var ps = new URLSearchParams(location.search), hit = false, lf = !!window.LIFF_ID && ps.has('l');
+ps.forEach(function (v, k) { if (lf ? k === 'page' : /^(page|code|state|error)$/.test(k)) q[k] = v.slice(0, 400); });
+if (!lf) ['code', 'state', 'error', 'error_description', 'friendship_status_changed', 'wrap'].forEach(function (k) { if (ps.has(k)) { ps.delete(k); hit = true; } });
 if (hit && window.history && history.replaceState) {
 var s = ps.toString();
 history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash);
 }
 } catch (e) { /* なくてもOK */ }
 window.BOOT_Q = q;
+if (lf && q.page !== 'admin') {
+window.LINE_SDK = new Promise(function (ok, ng) {
+var s = document.createElement('script'); s.src = 'https://static.line-scdn.net/liff/edge/2/sdk.js'; s.onload = ok; s.onerror = function () { ng(new Error('sdk')); };
+document.head.appendChild(s);
+}).then(function () { return window.liff.init({ liffId: window.LIFF_ID }); });
+window.LINE_SDK.catch(function () { /* liffStart が うけとる */ });
+}
 if (q.page === 'admin') document.documentElement.classList.add('adm0');
 window.BOOT_REQ = window.webCall('boot', [q], q.code ? { ms: 28000 } : null);
 window.BOOT_REQ.catch(function () { /* 本体が うけとる（webStart） */ });
@@ -1809,10 +1816,10 @@ openModal('<div class="md-head"><h2 id="md-title">' + tx('bx.h') + '</h2><img sr
 '<p class="boxview-cap">' + (S.menu && S.menu.boxNote ? esc(S.menu.boxNote) + '<br>' : tx('bx.text')) + tx('bx.note') + '</p>' +
 '<div class="row"><button type="button" class="btn primary" data-act="close" autofocus>' + tx('bx.close') + '</button></div>');
 }
-function lineWait() { var q = window.BOOT_Q; return !!(NET.shut && !S.line && q && q.code && Date.now() - LA.t < 570000); }
+function lineWait() { return !!(NET.shut && !S.line && lineLeft()); }
 function lineChip() {
 if (lineWait()) return '<p class="hint small">' + tx('name.next') + '</p>';
-if (S.booting && window.BOOT_Q && window.BOOT_Q.code) return '<p class="hint small">' + tx('name.wait') + '</p>';
+if (S.booting && window.BOOT_Q && window.BOOT_Q.code || LF.on && !LF.end && !S.line) return '<p class="hint small">' + tx('name.wait') + '</p>';
 if (S.line) return '<p class="linechip">' + icon('chat') + '<span><b>' + tx('name.line', { '名前': esc(S.line.name || 'あなた') }) + '</b>' + (has('name.line2') ? '<small>' + tx('name.line2') + '</small>' : '') + '</span></p>';
 if (S.lineErr) return '<p class="hint small">' + tx('name.ng') + '</p>';
 return '';
@@ -2250,28 +2257,28 @@ function unpack(s) {
 try { var o = JSON.parse(decodeURIComponent(escape(atob(String(s || '').replace(/-/g, '+').replace(/_/g, '/'))))); return o && typeof o === 'object' ? o : null; } catch (e) { return null; }
 }
 function hand(ready, order) {
-var o = keepOf(), q = window.BOOT_Q || {}, u = window.API_URL + '?hand=1';
+var o = keepOf(), q = window.BOOT_Q || {}, u = window.API_URL + '?hand=1', idt = !S.line && q.idt && lineLeft() ? q.idt : '';
 o.t = tokenOf(); if (ready) o.g = 1;
 if (S.line) o.l = [S.line.key, S.line.name];
 else if (q.code || q.error) ['code', 'state', 'error'].forEach(function (k) { if (q[k]) u += '&' + k + '=' + encodeURIComponent(q[k]); });
-else if (S.lineErr) o.x = S.lineErr;
+else if (S.lineErr && !idt) o.x = S.lineErr;
 if (S.sent === o.t) u += '&sent=' + o.t;
 var ua = (navigator.userAgent || '').match(/OS \d[_\d]*|Android [\d.]+|Version\/[\d.]+|Line\/[\d.]+/g) || [];
 u += '&why=' + [NET.shut ? 'shut-' + NET.how : 'asked', 'own' + NET.own, Math.round((Date.now() - (NET.t || 0)) / 1000) + 's'].concat(ua).join('_').replace(/[^\w.-]+/g, '-');
-store(KEEP_KEY, JSON.stringify({ at: Date.now(), t: LA.t, q: q, o: o, s: order ? 1 : 0 }));
+store(KEEP_KEY, JSON.stringify({ at: Date.now(), t: LA.t, q: q.idt ? {} : q, o: o, s: order ? 1 : 0 }));
 HAND.n++; HAND.on = !!order; if (order) HAND.sent = true;
 S.busy = !!order;
 if (!order || !GO.on) goShow(order ? tx('go.send') : 'つづきの 画面を ひらいています', order ? 8000 : 5000);
 clearTimeout(HAND.t);
 HAND.t = setTimeout(function () { S.busy = HAND.on = false; goHide(); netBox(new Error('つづきの 画面も ひらきません'), true); }, order ? 45000 : 25000);
 u += '#' + pack(o);
-if (!order) { setTimeout(function () { location.href = u; }, 60); return; }
-order.line = S.line ? S.line.key : ''; order.lineErr = S.line ? '' : S.lineErr;
+if (!order && !idt) { setTimeout(function () { location.href = u; }, 60); return; }
+if (order) { order.line = S.line ? S.line.key : ''; order.lineErr = S.line ? '' : S.lineErr; }
 var f = $('#hand-form') || document.createElement('form');
 f.id = 'hand-form'; f.innerHTML = ''; f.method = 'post'; f.acceptCharset = 'UTF-8'; f.action = u; f.hidden = true;
-[['order', JSON.stringify(order)], ['keep', pack(o)]].forEach(function (x) { var i = document.createElement('input'); i.type = 'hidden'; i.name = x[0]; i.value = x[1]; f.appendChild(i); });
+[['order', order ? JSON.stringify(order) : ''], ['keep', pack(o)], ['idt', idt]].forEach(function (x) { if (!x[1]) return; var i = document.createElement('input'); i.type = 'hidden'; i.name = x[0]; i.value = x[1]; f.appendChild(i); });
 document.body.appendChild(f);
-setTimeout(function () { if (HAND.on) f.submit(); }, 150);
+setTimeout(function () { if (HAND.on || !order) f.submit(); }, 150);
 }
 function keepBack(o) {
 var s = function (v, n) { return typeof v === 'string' ? v.slice(0, n) : ''; }, one = function (v, list) { return list.indexOf(v) >= 0 ? v : ''; };
@@ -2416,7 +2423,7 @@ if (viaWeb()) {
 if (NET.shut) { move(); return; }
 onShut(function () { setTimeout(move, NET.last ? Math.max(0, t0 + 20000 - Date.now()) : 0); });
 }
-var ask = S.booting && window.BOOT_REQ ? window.BOOT_REQ.then(function () {}, function () {}).then(lineAgain) : lineAgain();
+var ask = LF.on && !LF.end ? LF.job : S.booting && window.BOOT_REQ ? window.BOOT_REQ.then(function () {}, function () {}).then(lineAgain) : lineAgain();
 var late = ask ? Promise.race([ask, new Promise(function (r) { setTimeout(r, 12000); })]) : Promise.resolve();
 late.then(function () {
 if (HAND.on) return new Promise(function () {});
@@ -2665,7 +2672,7 @@ if (n !== null) BOOT.numPw = n === '1';
 (!admin ? got : load(PW_KEY) || n !== null ? admLoad() : Promise.all([Promise.race([got, new Promise(onShut)]), admLoad()])).then(function () {
 S.menu = BOOT.menu || null; menuSave(S.menu);
 S.error = S.menu || S.mode === 'admin' ? '' : (BOOT.error || '通信できませんでした。');
-start({});
+start({}); liffStart();
 });
 return;
 }
@@ -2674,6 +2681,7 @@ fromDone();
 var kept = keepLoad();
 start({});
 if (kept) { keepTok(kept); if (HAND.sent) askSent(); }
+liffStart();
 req.then(function (b) {
 S.booting = false; bootMerge(b);
 if (BOOT.line) lineLate();
@@ -2688,14 +2696,27 @@ lineChipSync(); if (S.stale && (!NET.shut || netSee())) netNote(e);
 });
 }
 var LA = { t: Date.now(), on: null };
+function lineLeft() { var q = window.BOOT_Q; return !!(q && (q.code || q.idt) && Date.now() - LA.t < (q.idt ? 3500000 : 570000)); }
 function lineAgain() {
 var q = window.BOOT_Q;
-if (S.lineErr !== 'net' || LA.on || !q || !q.code || Date.now() - LA.t > 570000) return LA.on;
+if (S.lineErr !== 'net' || LA.on || !lineLeft()) return LA.on;
 LA.on = window.webCall('boot', [q], { ms: 28000, one: true }).then(function (b) {
 LA.on = null;
 if (b && b.line && S.lineErr === 'net') { BOOT.line = b.line; S.lineErr = ''; lineLate(); }
 }, function () { LA.on = null; });
 return LA.on;
+}
+var LF = { on: !!window.LINE_SDK, end: false, job: null };
+function liffStart() {
+if (!LF.on || LF.job) return;
+LF.job = Promise.race([window.LINE_SDK, new Promise(function (r, ng) { setTimeout(function () { ng(new Error('time')); }, 15000); })]).then(function () {
+var L = window.liff, inn = L.isInClient(), t = L.isLoggedIn() ? L.getIDToken() : '', d = t ? L.getDecodedIDToken() : null, end = d && d.exp ? d.exp * 1000 : Date.now() + 3600000;
+if (t && end > Date.now() + 60000) { window.BOOT_Q = { idt: t, only: '1' }; LA.t = end - 3600000; S.lineErr = 'net'; return lineAgain(); }
+if (inn || isPC()) { if (inn && !S.line) S.lineErr = 'login'; return; }
+var K = 'toma-ice-liff', was = '1'; try { was = sessionStorage.getItem(K); sessionStorage.setItem(K, '1'); } catch (e) { /* 使えない ときは 行かない */ }
+if (!was && !linesNow().length && !getName() && S.view === 'form' && $('#modal').hidden) { L.login(); return new Promise(function (r) { setTimeout(r, 8000); }); }
+if (!S.line) S.lineErr = 'login';
+}).catch(function () { if (!S.line) S.lineErr = 'login'; }).then(function () { LF.end = true; lineChipSync(); });
 }
 document.addEventListener('visibilitychange', function () { if (!document.hidden) lineAgain(); });
 window.addEventListener('online', lineAgain);
