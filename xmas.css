@@ -1,0 +1,58 @@
+.xmas .toma-xm{display:block}
+.xmas .toma-nm{display:none}
+.xmas{--ic-star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.8l3.05 6.5 7.1.9-5.2 4.9 1.35 7L12 17.6l-6.3 3.5 1.35-7-5.2-4.9 7.1-.9z' fill='%23FFC93C' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E");--ic-tree:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l5 6h-2.5l4 5h-2.5l4.5 5.5H3.5L8 13.5H5.5l4-5H7z' fill='%232FAE63' stroke='%23fff' stroke-width='1.4' stroke-linejoin='round'/%3E%3Crect x='10.3' y='19' width='3.4' height='3.6' rx='.8' fill='%23A4683C'/%3E%3Ccircle cx='12' cy='3' r='2.1' fill='%23FFC93C' stroke='%23fff' stroke-width='.8'/%3E%3Ccircle cx='10' cy='11' r='1.1' fill='%23FF5A6E'/%3E%3Ccircle cx='14.6' cy='15.4' r='1.2' fill='%23FFD84D'/%3E%3Ccircle cx='9.6' cy='16.4' r='1.1' fill='%235BB5F5'/%3E%3Ccircle cx='13.6' cy='9.8' r='1' fill='%23FFD84D'/%3E%3C/svg%3E");--ic-cane:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.5 22V9a3.8 3.8 0 0 1 7.6 0v1.2' fill='none' stroke='%23fff' stroke-width='5.2' stroke-linecap='round'/%3E%3Cpath d='M9.5 22V9a3.8 3.8 0 0 1 7.6 0v1.2' fill='none' stroke='%23F0505E' stroke-width='3.2' stroke-dasharray='2.4 2.2'/%3E%3C/svg%3E");--ic-ball:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='9.6' y='2.4' width='4.8' height='3.6' rx='1' fill='%23E2B33C' stroke='%23fff' stroke-width='.8'/%3E%3Ccircle cx='12' cy='14' r='8.3' fill='%23F0505E' stroke='%23fff' stroke-width='1.5'/%3E%3Cpath d='M4.3 12.6q7.7 3.6 15.4 0' fill='none' stroke='%23FFD84D' stroke-width='1.6'/%3E%3Ccircle cx='8.8' cy='10.6' r='1.8' fill='%23fff' fill-opacity='.7'/%3E%3C/svg%3E");--ic-gift:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3.2' y='10' width='17.6' height='11.8' rx='2' fill='%23F0505E' stroke='%23fff' stroke-width='1.4'/%3E%3Crect x='2.2' y='7' width='19.6' height='4.6' rx='1.5' fill='%23FF7A88' stroke='%23fff' stroke-width='1.4'/%3E%3Crect x='10.6' y='7' width='2.8' height='14.8' fill='%23FFC93C'/%3E%3Cpath d='M12 7C9.2 2.6 5.6 3.8 7.6 7M12 7c2.8-4.4 6.4-3.2 4.4 0' fill='none' stroke='%23FFC93C' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");--ic-bell:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3.2a1.5 1.5 0 0 1 1.5 1.5v.6a6.1 6.1 0 0 1 4.3 5.9v4.3l2 2.6H4.2l2-2.6v-4.3a6.1 6.1 0 0 1 4.3-5.9v-.6A1.5 1.5 0 0 1 12 3.2z' fill='%23FFC93C' stroke='%23fff' stroke-width='1.4' stroke-linejoin='round'/%3E%3Ccircle cx='12' cy='20.3' r='1.9' fill='%23E2A12B' stroke='%23fff' stroke-width='.8'/%3E%3Cpath d='M6.4 15.2h11.2' stroke='%23F0505E' stroke-width='1.6'/%3E%3C/svg%3E");--ic-holly:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cellipse cx='7.4' cy='14' rx='6' ry='3.3' transform='rotate(-28 7.4 14)' fill='%232FAE63' stroke='%23fff' stroke-width='1.2'/%3E%3Cellipse cx='16.6' cy='14' rx='6' ry='3.3' transform='rotate(28 16.6 14)' fill='%232FAE63' stroke='%23fff' stroke-width='1.2'/%3E%3Ccircle cx='12' cy='11.4' r='2.3' fill='%23F0505E' stroke='%23fff' stroke-width='1'/%3E%3Ccircle cx='9.6' cy='9.2' r='2' fill='%23F0505E' stroke='%23fff' stroke-width='1'/%3E%3Ccircle cx='14.4' cy='9.2' r='2' fill='%23F0505E' stroke='%23fff' stroke-width='1'/%3E%3C/svg%3E");--ic-snow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 12L12 2M12 5.4L9.8 2.8M12 5.4L14.2 2.8M12 12L20.7 7M17.7 8.7L18.9 5.5M17.7 8.7L21.1 9.3M12 12L20.7 17M17.7 15.3L21.1 14.7M17.7 15.3L18.9 18.5M12 12L12 22M12 18.6L14.2 21.2M12 18.6L9.8 21.2M12 12L3.3 17M6.3 15.3L5.1 18.5M6.3 15.3L2.9 14.7M12 12L3.3 7M6.3 8.7L2.9 9.3M6.3 8.7L5.1 5.5' fill='none' stroke='%2378C2EE' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M12 12L12 2M12 5.4L9.8 2.8M12 5.4L14.2 2.8M12 12L20.7 7M17.7 8.7L18.9 5.5M17.7 8.7L21.1 9.3M12 12L20.7 17M17.7 15.3L21.1 14.7M17.7 15.3L18.9 18.5M12 12L12 22M12 18.6L14.2 21.2M12 18.6L9.8 21.2M12 12L3.3 17M6.3 15.3L5.1 18.5M6.3 15.3L2.9 14.7M12 12L3.3 7M6.3 8.7L2.9 9.3M6.3 8.7L5.1 5.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}
+.xmas .xm-lights{display:block;position:absolute;left:0;right:0;top:0;height:34px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 34'%3E%3Cpath d='M0 5Q20 19 40 5Q60 19 80 5Q100 19 120 5Q140 19 160 5Q180 19 200 5' fill='none' stroke='%232F8F5B' stroke-width='2.2' stroke-linecap='round'/%3E%3Crect x='16.5' y='10.5' width='7' height='5.5' rx='1.6' fill='%23E2B33C'/%3E%3Cellipse cx='20' cy='22' rx='5.4' ry='7.2' fill='%23F0505E' stroke='%23fff' stroke-width='1.2'/%3E%3Cellipse cx='18.1' cy='19.4' rx='1.4' ry='2.5' fill='%23fff' fill-opacity='.8'/%3E%3Crect x='56.5' y='10.5' width='7' height='5.5' rx='1.6' fill='%23E2B33C'/%3E%3Cellipse cx='60' cy='22' rx='5.4' ry='7.2' fill='%23FFC533' stroke='%23fff' stroke-width='1.2'/%3E%3Cellipse cx='58.1' cy='19.4' rx='1.4' ry='2.5' fill='%23fff' fill-opacity='.8'/%3E%3Crect x='96.5' y='10.5' width='7' height='5.5' rx='1.6' fill='%23E2B33C'/%3E%3Cellipse cx='100' cy='22' rx='5.4' ry='7.2' fill='%232FBF71' stroke='%23fff' stroke-width='1.2'/%3E%3Cellipse cx='98.1' cy='19.4' rx='1.4' ry='2.5' fill='%23fff' fill-opacity='.8'/%3E%3Crect x='136.5' y='10.5' width='7' height='5.5' rx='1.6' fill='%23E2B33C'/%3E%3Cellipse cx='140' cy='22' rx='5.4' ry='7.2' fill='%234AA8F5' stroke='%23fff' stroke-width='1.2'/%3E%3Cellipse cx='138.1' cy='19.4' rx='1.4' ry='2.5' fill='%23fff' fill-opacity='.8'/%3E%3Crect x='176.5' y='10.5' width='7' height='5.5' rx='1.6' fill='%23E2B33C'/%3E%3Cellipse cx='180' cy='22' rx='5.4' ry='7.2' fill='%23FF6FB0' stroke='%23fff' stroke-width='1.2'/%3E%3Cellipse cx='178.1' cy='19.4' rx='1.4' ry='2.5' fill='%23fff' fill-opacity='.8'/%3E%3C/svg%3E") 0 0/200px 34px repeat-x}
+.xmas .xm-lights::before,.xmas .xm-lights::after{content:"";position:absolute;inset:0}
+.xmas .xm-lights::before{background:radial-gradient(circle 15px at 20px 22px,rgba(255,255,255,.95) 0 2px,rgba(240,80,94,.62) 6px,rgba(240,80,94,0) 15px) 0 0/200px 34px repeat-x,radial-gradient(circle 15px at 100px 22px,rgba(255,255,255,.95) 0 2px,rgba(47,191,113,.62) 6px,rgba(47,191,113,0) 15px) 0 0/200px 34px repeat-x,radial-gradient(circle 15px at 180px 22px,rgba(255,255,255,.95) 0 2px,rgba(255,111,176,.62) 6px,rgba(255,111,176,0) 15px) 0 0/200px 34px repeat-x}
+.xmas .xm-lights::after{background:radial-gradient(circle 15px at 60px 22px,rgba(255,255,255,.95) 0 2px,rgba(255,197,51,.62) 6px,rgba(255,197,51,0) 15px) 0 0/200px 34px repeat-x,radial-gradient(circle 15px at 140px 22px,rgba(255,255,255,.95) 0 2px,rgba(74,168,245,.62) 6px,rgba(74,168,245,0) 15px) 0 0/200px 34px repeat-x}
+.xmas .sprinkles i{width:24px;height:24px;border-radius:0;background:var(--ic) center/contain no-repeat;box-shadow:none;filter:drop-shadow(0 1px 1.5px rgba(35,49,140,.25))}
+.xmas .sprinkles i:nth-child(1){--ic:var(--ic-snow);--r:0deg;left:3%;top:12%;width:22px;height:22px}
+.xmas .sprinkles i:nth-child(2){--ic:var(--ic-star);--r:-10deg;left:22%;top:10%;width:26px;height:26px}
+.xmas .sprinkles i:nth-child(3){--ic:var(--ic-ball);--r:8deg;left:44%;top:34%}
+.xmas .sprinkles i:nth-child(4){--ic:var(--ic-snow);--r:20deg;left:45%;top:12%;width:18px;height:18px}
+.xmas .sprinkles i:nth-child(5){--ic:var(--ic-cane);--r:-12deg;left:33%;top:10%;width:26px;height:26px}
+.xmas .sprinkles i:nth-child(6){--ic:var(--ic-star);--r:12deg;left:70%;top:92%;width:22px;height:22px}
+.xmas .sprinkles i:nth-child(7){--ic:var(--ic-tree);--r:-4deg;left:57%;top:18%;width:28px;height:28px}
+.xmas .sprinkles i:nth-child(8){--ic:var(--ic-snow);--r:10deg;left:57%;top:40%}
+.xmas .sprinkles i:nth-child(9){--ic:var(--ic-gift);--r:-8deg;left:6%;top:92%;width:24px;height:24px}
+.xmas .sprinkles i:nth-child(10){--ic:var(--ic-bell);--r:10deg;left:22%;top:92%}
+.xmas .xm-badge{display:block;position:relative;width:max-content;margin:0 0 8px -2px;padding:2px 30px 3px;border:3px solid #fff;border-radius:99px;background:#E8414F;color:#fff;font-size:clamp(13px,3.7vw,16px);font-weight:800;letter-spacing:.05em;line-height:1.35;box-shadow:0 3px 0 rgba(150,20,40,.22);rotate:-4deg}
+.xmas .xm-badge::before,.xmas .xm-badge::after{content:"";position:absolute;top:50%;width:17px;height:17px;translate:0 -50%;background:var(--ic-star) center/contain no-repeat}
+.xmas .xm-badge::before{left:7px}
+.xmas .xm-badge::after{right:7px}
+.xmas .talk::after{content:"";position:absolute;left:-8px;top:-14px;width:38px;height:32px;background:var(--ic-holly) center/contain no-repeat;rotate:-16deg;pointer-events:none}
+.xmas .xm-snow{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.xmas .xm-snow i{position:absolute;top:-18px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#fff;box-shadow:0 0 3px rgba(110,150,215,.65)}
+.xmas .xm-snow i.f{border-radius:0;background:var(--ic-snow) center/contain no-repeat;box-shadow:none}
+@media(prefers-reduced-motion:no-preference){
+
+.xmas .xm-lights::before{animation:xmtw 1.8s ease-in-out infinite}
+.xmas .xm-lights::after{animation:xmtw 1.8s ease-in-out -.9s infinite}
+@keyframes xmtw{50%{opacity:.12}}
+.xmas .xm-snow{display:block}
+.xmas .xm-snow i{animation:xmfall var(--d) linear var(--dl) infinite}
+@keyframes xmfall{to{translate:var(--dx) 480px;rotate:220deg}}
+.xmas .sprinkles i{animation-name:xmfloat}
+@keyframes xmfloat{to{translate:0 -8px;rotate:calc(var(--r) + 10deg)}}
+.xmas .xm-badge{animation:popin .6s cubic-bezier(.3,1.6,.5,1) both}
+}
+.xmas .th-c i:nth-child(5n){width:2.1em;height:2.1em;border-radius:0;background:var(--ic-star) center/contain no-repeat}
+.xmas .th-c i:nth-child(5n+2){width:1.9em;height:1.9em;border-radius:0;background:var(--ic-snow) center/contain no-repeat}
+@media(min-width:900px){
+.pc.xmas .xm-badge{font-size:19px;margin-bottom:12px}
+.pc.xmas .sprinkles i{scale:1.4}
+.pc.xmas .sprinkles i:nth-child(1){left:3%;top:14%}
+.pc.xmas .sprinkles i:nth-child(2){left:14%;top:12%}
+.pc.xmas .sprinkles i:nth-child(3){left:26%;top:20%}
+.pc.xmas .sprinkles i:nth-child(4){left:36%;top:10%}
+.pc.xmas .sprinkles i:nth-child(5){left:46%;top:22%}
+.pc.xmas .sprinkles i:nth-child(6){left:58%;top:12%}
+.pc.xmas .sprinkles i:nth-child(7){left:66%;top:24%}
+.pc.xmas .sprinkles i:nth-child(8){left:24%;top:52%}
+.pc.xmas .sprinkles i:nth-child(9){left:44%;top:84%}
+.pc.xmas .sprinkles i:nth-child(10){left:72%;top:84%}
+}
+.xmas.shell .side{padding-top:46px}
+.xmas.shell .xm-badge{margin:0 0 7px -4px;padding:1px 25px 2px;border-width:2px;font-size:12.5px}
+.xmas.shell .xm-badge::before,.xmas.shell .xm-badge::after{width:14px;height:14px}
+@media(prefers-reduced-motion:no-preference){.xmas.shell .xm-snow i{animation-name:xmfall2;animation-duration:calc(var(--d)*1.8)}@keyframes xmfall2{to{translate:var(--dx) 105vh;rotate:220deg}}}
