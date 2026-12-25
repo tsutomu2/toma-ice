@@ -62,12 +62,6 @@
 .ny .op-glow{top:37%;width:min(64vw,300px);background:linear-gradient(#FF7A5C,#F0453F);box-shadow:0 0 0 16px rgba(255,190,150,.4)}
 .ny .op-kira i{width:calc(var(--s)*1.5);clip-path:none;background:var(--ic-ume) center/contain no-repeat}
 .ny .op-kira i:nth-child(even){background-image:var(--ic-umes)}
-.ny .thanks{padding-top:16px}
-.pc.ny:not(.shell) .thanks{margin-top:-48px}
-.ny .th-c i:nth-child(3n){width:2.1em;height:2.1em;border-radius:0;background:var(--ic-ume) center/contain no-repeat}
-.ny .th-c i:nth-child(3n+1){width:1.7em;height:1.7em;border-radius:0;background:var(--ic-umes) center/contain no-repeat}
-.ny .th-flag [fill="#6CCBEA"],.ny .th-flag [fill="#B58BEA"]{fill:#fff}
-.ny .th-flag [fill="#FF7EB6"],.ny .th-flag [fill="#7ED9B0"],.ny .th-flag [fill="#FF9E5E"]{fill:#E5383B}
 @media(min-width:900px){
 .ny.pc:not(.shell) .app::before{border-radius:34px 34px 0 0;background-size:300px 67.5px,auto;background-position:50% 4px,0 0}
 .pc.ny .xm-badge{font-size:19px;margin-bottom:12px}

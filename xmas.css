@@ -36,8 +36,6 @@
 @keyframes xmfloat{to{translate:0 -8px;rotate:calc(var(--r) + 10deg)}}
 .xmas .xm-badge{animation:popin .6s cubic-bezier(.3,1.6,.5,1) both}
 }
-.xmas .th-c i:nth-child(5n){width:2.1em;height:2.1em;border-radius:0;background:var(--ic-star) center/contain no-repeat}
-.xmas .th-c i:nth-child(5n+2){width:1.9em;height:1.9em;border-radius:0;background:var(--ic-snow) center/contain no-repeat}
 @media(min-width:900px){
 .pc.xmas .xm-badge{font-size:19px;margin-bottom:12px}
 .pc.xmas .sprinkles i{scale:1.4}
